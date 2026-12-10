@@ -25,7 +25,7 @@ import DemoSection from "@/components/DemoSection";
 import FaqSection, { type FaqItem } from "@/components/FaqSection";
 import Reveal from "@/components/Reveal";
 import VideoSection from "@/components/VideoSection";
-import CallToCardDemo from "@/components/crm/CallToCardDemo";
+import CallScene from "@/components/crm/CallScene";
 import SchedulingRoomDemo from "@/components/crm/SchedulingRoomDemo";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -41,28 +41,28 @@ export const metadata: Metadata = {
 };
 
 const leadDay = [
-  { icon: PhoneMissed, time: "09:12", title: "שיחה שלא נענתה", text: "כולם בפגישה. השיחה לא הולכת לאיבוד." },
-  { icon: Bot, time: "09:12", title: "הבוט עונה", text: "עונה בעברית, שואל מה הלקוח מחפש, ופותח ליד עם סיכום." },
-  { icon: ListChecks, time: "09:30", title: "ב\"היום שלי\"", text: "הליד מופיע בראש רשימת העבודה אצל מי שהשיחה צלצלה אצלו." },
-  { icon: PhoneOutgoing, time: "10:05", title: "הנציג חוזר", text: "לחיצה אחת. הכרטיס כבר מלא, והנציג יודע על מה לדבר." },
-  { icon: CalendarCheck, time: "10:09", title: "צעד הבא", text: "בסוף השיחה בוחרים תוצאה, ונקבעת משימה. אף עסקה לא נשכחת." },
+  { icon: PhoneMissed, time: "09:12", title: "שיחה שלא נענתה", text: "כולם בפגישה." },
+  { icon: Bot, time: "09:12", title: "הבוט עונה", text: "עונה בעברית ופותח ליד." },
+  { icon: ListChecks, time: "09:30", title: "ב\"היום שלי\"", text: "בראש רשימת העבודה." },
+  { icon: PhoneOutgoing, time: "10:05", title: "הנציג חוזר", text: "הכרטיס כבר מלא." },
+  { icon: CalendarCheck, time: "10:09", title: "צעד הבא", text: "אף עסקה לא נשכחת." },
 ];
 
 const botInCrm = [
   {
     icon: PhoneOutgoing,
     title: "\"תתקשר לכל מי שמחפש דירה בבית שמש\"",
-    text: "מסננים ב-CRM, לוחצים \"הבוט יתקשר לכולם\". הבוט מחייג, שואל, והתשובות חוזרות לכרטיסים.",
+    text: "לחיצה אחת, והתשובות חוזרות לכרטיסים.",
   },
   {
     icon: Workflow,
     title: "חייגן רציף לנציג",
-    text: "בוחרים תצוגה ולוחצים \"חייג לרשימה\". השיחה הבאה עולה עם הכרטיס שלה, בלי לחפש מספרים.",
+    text: "השיחה הבאה עולה עם הכרטיס שלה.",
   },
   {
     icon: Sparkles,
     title: "סיכום AI על כל לקוח",
-    text: "מתעדכן אחרי כל שיחה: מה הוא רוצה, איפה עומדים, מה הובטח לו. כל אחד בצוות מבין בעשר שניות.",
+    text: "מתעדכן אחרי כל שיחה. מבינים בעשר שניות.",
   },
 ];
 
@@ -152,9 +152,9 @@ export default function CrmPage() {
           </div>
           <div className="flex-1 w-full">
             <Reveal y={40}>
-              <div className="relative rounded-3xl glass-panel border border-white/10 p-5 sm:p-8">
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 pointer-events-none" />
-                <CallToCardDemo />
+              <div className="relative">
+                <div className="absolute -inset-y-10 inset-x-0 bg-brand-primary/10 blur-3xl rounded-full pointer-events-none" />
+                <CallScene />
               </div>
             </Reveal>
           </div>
@@ -168,9 +168,7 @@ export default function CrmPage() {
             <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
               השיחה נגמרה. <span className="text-gradient">הכרטיס כבר מעודכן.</span>
             </h2>
-            <p className="text-center text-gray-400 text-lg max-w-2xl mx-auto mb-12">
-              כל שיחה מוקלטת, מתומללת כמו צ&apos;אט ומסוכמת. ה-AI ממלא את השדות שבחרתם, ישר לכרטיס או כהצעה לאישור.
-            </p>
+            <div className="mb-12" />
           </Reveal>
           <div className="grid md:grid-cols-2 gap-6">
             <Reveal>
@@ -178,11 +176,10 @@ export default function CrmPage() {
                 <div className="flex items-center gap-2 text-gray-400 font-bold mb-5">
                   <Keyboard className="w-5 h-5" /> בלי בוטיפון
                 </div>
-                <ul className="space-y-3 text-gray-400">
-                  <li>• הנציג מנתק ומתחיל להקליד מהזיכרון</li>
-                  <li>• בשיחה הבאה ממהרים, והסיכום לא נכתב</li>
-                  <li>• &quot;מה הוא אמר על התקציב?&quot; אף אחד לא זוכר</li>
-                  <li>• שיחה שלא נענתה נשארת רק ברשימה של המרכזייה</li>
+                <ul className="space-y-3 text-gray-400 text-lg">
+                  <li>• מקלידים מהזיכרון</li>
+                  <li>• &quot;מה הוא אמר על התקציב?&quot;</li>
+                  <li>• שיחה שלא נענתה נעלמת</li>
                 </ul>
               </div>
             </Reveal>
@@ -191,11 +188,10 @@ export default function CrmPage() {
                 <div className="flex items-center gap-2 text-brand-accent font-bold mb-5">
                   <Sparkles className="w-5 h-5" /> עם בוטיפון
                 </div>
-                <ul className="space-y-3 text-gray-100">
-                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> ההקלטה והתמלול כבר בכרטיס, כל צד בנפרד</li>
-                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> סיכום קצר: מה הלקוח רוצה ומה הובטח לו</li>
-                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> עיר, תקציב, סוג עסקה: מתמלאים מתוך מה שנאמר</li>
-                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> בפעם הבאה שהוא מתקשר, הכול קופץ מול העיניים</li>
+                <ul className="space-y-3 text-gray-100 text-lg">
+                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> הקלטה, תמלול וסיכום בכרטיס</li>
+                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> השדות מתמלאים מהשיחה</li>
+                  <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> בפעם הבאה, הכול קופץ מול העיניים</li>
                 </ul>
               </div>
             </Reveal>
@@ -242,14 +238,9 @@ export default function CrmPage() {
                 הבוט מתאם. <span className="text-gradient">אתם מגיעים.</span>
               </h2>
               <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                צריך לתאם פגישות עם עשרות אנשים? בוחרים את האנשים ואת השעות הפנויות. הבוט מתקשר לכל אחד, מציע זמנים, ומכניס את
-                הפגישה ליומן. אחד אחרי השני, או פגישה אחת משותפת לכולם.
+                הבוט מתקשר לכל אחד, מוצא זמן שנוח לו, ומכניס ליומן.
               </p>
-              <ul className="space-y-2 text-gray-400">
-                <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> לא ענה? הבוט מנסה שוב</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> כל פגישה נרשמת בכרטיס של הלקוח</li>
-                <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-brand-accent shrink-0" /> אתם רואים בזמן אמת מי נקבע ומי עוד לא</li>
-              </ul>
+
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -267,9 +258,7 @@ export default function CrmPage() {
             <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
               עובד AI <span className="text-gradient">שיושב בתוך ה-CRM</span>
             </h2>
-            <p className="text-center text-gray-400 text-lg max-w-2xl mx-auto mb-12">
-              הבוט רואה את אותם לקוחות, יומנים ומשימות כמו הצוות. לכן הוא לא רק עונה, הוא גם עושה.
-            </p>
+            <div className="mb-12" />
           </Reveal>
           <div className="grid md:grid-cols-3 gap-6">
             {botInCrm.map((c, i) => (
@@ -326,8 +315,7 @@ export default function CrmPage() {
                 רואים בדיוק <span className="text-gradient">איפה הלידים נופלים</span>
               </h2>
               <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                שואלים שאלה בעברית ומקבלים רשימה, בלי לבנות דוחות. משפך לפי שלבים, כמה זמן עסקה תקועה בכל שלב, סיבות אובדן,
-                ואיזה פרסום מביא לקוחות, עם מספר טלפון נפרד לכל מודעה.
+                שואלים בעברית ומקבלים רשימה. משפך, סיבות אובדן, ואיזו מודעה מביאה לקוחות.
               </p>
               <div className="flex items-center gap-2 text-gray-400">
                 <MessageSquareText className="w-5 h-5 text-brand-accent" /> ועוזר AI שמבצע משימות: &quot;תסכם לי את הלידים מהשבוע&quot;
@@ -344,9 +332,7 @@ export default function CrmPage() {
             <h2 className="text-3xl md:text-5xl font-black mb-4">
               הטלפון, הלקוחות והבוט. <span className="text-gradient">מערכת אחת.</span>
             </h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-12">
-              בלי לחבר מרכזייה של ספק אחד ל-CRM של ספק אחר. אין חיבור שיכול להישבר, ואין &quot;זה לא אצלנו&quot;.
-            </p>
+            <div className="mb-12" />
           </Reveal>
           <Reveal delay={0.1}>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4">
