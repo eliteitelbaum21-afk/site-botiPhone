@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, BarChart3, Bot, ContactRound, PhoneCall } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import CallToCardDemo from "@/components/crm/CallToCardDemo";
+import CallScene from "@/components/crm/CallScene";
 
 const parts = [
   {
@@ -39,9 +39,7 @@ export default function SystemOverview() {
           <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
             הטלפון, הלקוחות והבוט. <span className="text-gradient">מערכת אחת.</span>
           </h2>
-          <p className="text-center text-gray-400 text-lg max-w-2xl mx-auto mb-12">
-            בלי לחבר מרכזייה של ספק אחד ל-CRM של ספק אחר. הכול מדבר עם הכול, כי זו אותה מערכת.
-          </p>
+          <div className="mb-12" />
         </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
@@ -71,10 +69,7 @@ export default function SystemOverview() {
               <h3 className="text-3xl md:text-4xl font-black mb-5 leading-tight">
                 הלקוח מתקשר. <span className="text-gradient">הכרטיס שלו כבר על המסך.</span>
               </h3>
-              <p className="text-lg text-gray-300 leading-relaxed mb-6">
-                עוד לפני &quot;שלום&quot; הנציג רואה מי מתקשר ומה קרה עד עכשיו. בסוף השיחה ההקלטה, התמלול, הסיכום והפרטים
-                שנאמרו כבר בכרטיס, ונקבע צעד הבא. אף אחד לא הקליד.
-              </p>
+              <p className="text-lg text-gray-300 leading-relaxed mb-6">אף אחד לא הקליד. הכול כבר בכרטיס.</p>
               <Link
                 href="/crm"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold bg-brand-primary text-brand-navy hover:-translate-y-0.5 transition"
@@ -84,8 +79,9 @@ export default function SystemOverview() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="rounded-3xl glass-panel border border-white/10 p-5 sm:p-8">
-              <CallToCardDemo />
+            <div className="relative">
+              <div className="absolute -inset-y-10 inset-x-0 bg-brand-primary/10 blur-3xl rounded-full pointer-events-none" />
+              <CallScene />
             </div>
           </Reveal>
         </div>
