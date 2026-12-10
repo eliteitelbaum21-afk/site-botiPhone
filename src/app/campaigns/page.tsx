@@ -80,9 +80,9 @@ const engineFeatures = [
   },
   {
     icon: <Database className="w-6 h-6 text-brand-accent" />,
-    title: "עדכון CRM אוטומטי",
+    title: "קמפיין ישר מה-CRM",
     description:
-      "כל שיחה מתועדת: סטטוס, תמלול, הקלטה והנתונים שנאספו — נשמרים ישירות במערכת שלכם דרך ה-API.",
+      "מסננים לקוחות ב-CRM (\"כל מי שמחפש דירה בבית שמש\") ולוחצים \"הבוט יתקשר לכולם\". כל תשובה, הקלטה ותמלול חוזרים לכרטיס של הלקוח.",
   },
   {
     icon: <BarChart3 className="w-6 h-6 text-brand-accent" />,
