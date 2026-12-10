@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: "/pbx", destination: "/cloud-pbx", permanent: false },
       { source: "/ai-agents", destination: "/voice-bot", permanent: false },
       { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/api-integrations", destination: "/cloud-pbx#api", permanent: true },
     ];
   },
 };

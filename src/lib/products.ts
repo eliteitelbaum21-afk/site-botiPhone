@@ -1,10 +1,9 @@
 /**
- * One source for the product pages: navbar dropdown, footer, home page grid
- * and "related products" on every product page.
- * group "pbx" = the phone system every business needs.
- * group "smart" = the innovation layer (AI, campaigns, CRM, API).
+ * One source for the product pages: navbar dropdown, footer and
+ * "related products" on every product page.
+ * Grouped by the positioning line: the customers, the phone, the bot.
  */
-export type ProductGroup = "pbx" | "smart";
+export type ProductGroup = "customers" | "phone" | "bot";
 
 export interface ProductLink {
   href: string;
@@ -13,24 +12,33 @@ export interface ProductLink {
   group: ProductGroup;
 }
 
-export const products: ProductLink[] = [
-  { href: "/cloud-pbx", label: "מרכזיה בענן", short: "מרכזייה וירטואלית מלאה לעסק, בלי חומרה", group: "pbx" },
-  { href: "/ivr", label: "תפריט קולי ומענה קולי", short: "\"לשירות הקש 1\", פתיחים וניתוב לפי שעות", group: "pbx" },
-  { href: "/call-center", label: "נציגים ותור המתנה", short: "חיוג לנציגים, תור, סטטוס ודוחות", group: "pbx" },
-  { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "pbx" },
-  { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן ושומרים על המספר", group: "pbx" },
-  { href: "/crm", label: "CRM ולידים", short: "CRM שממלא את עצמו מהשיחות", group: "smart" },
-  { href: "/voice-bot", label: "סוכן AI טלפוני", short: "עונה בעברית, קובע פגישות ומעביר לנציג", group: "smart" },
-  { href: "/campaigns", label: "קמפיין שיחות אוטומטי", short: "חיוג לאלפי מספרים עם בוט שמסנן", group: "smart" },
-  { href: "/api-integrations", label: "API ואינטגרציות", short: "חיבור המרכזייה למערכות שלכם", group: "smart" },
+export const productGroups: { id: ProductGroup; label: string }[] = [
+  { id: "customers", label: "הלקוחות" },
+  { id: "phone", label: "הטלפון" },
+  { id: "bot", label: "הבוט" },
 ];
 
-export const pbxProducts = products.filter((p) => p.group === "pbx");
-export const smartProducts = products.filter((p) => p.group === "smart");
+export const products: ProductLink[] = [
+  { href: "/crm", label: "CRM ולידים", short: "כרטיס שממלא את עצמו מהשיחות", group: "customers" },
+  { href: "/cloud-pbx", label: "מרכזיה בענן", short: "שלוחות, נציגים והמספר שלכם", group: "phone" },
+  { href: "/ivr", label: "IVR ומענה קולי", short: "\"לשירות הקש 1\" וניתוב לפי שעות", group: "phone" },
+  { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
+  { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
+  { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן עם אותו מספר", group: "phone" },
+  { href: "/voice-bot", label: "סוכן AI טלפוני", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
+  { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
+];
 
+export const productsIn = (group: ProductGroup) => products.filter((p) => p.group === group);
+
+/** One neighbour from the same group, then one from each other group: shows the "one system" story. */
 export function relatedProducts(href: string, count = 3): ProductLink[] {
   const self = products.find((p) => p.href === href);
   const same = products.filter((p) => p.href !== href && p.group === self?.group);
-  const other = products.filter((p) => p.href !== href && p.group !== self?.group);
-  return [...same, ...other].slice(0, count);
+  const others = productGroups
+    .filter((g) => g.id !== self?.group)
+    .map((g) => products.find((p) => p.group === g.id && p.href !== href))
+    .filter((p): p is ProductLink => Boolean(p));
+  const rest = products.filter((p) => p.href !== href && !same.slice(0, 1).includes(p) && !others.includes(p));
+  return [...same.slice(0, 1), ...others, ...rest].slice(0, count);
 }

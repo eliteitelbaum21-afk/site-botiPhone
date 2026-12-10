@@ -6,7 +6,8 @@ import type { ContactContext } from "@/lib/contact-context";
 
 interface CtaButtonProps {
   children: ReactNode;
-  variant?: "primary" | "secondary" | "white";
+  /** primary = gold; secondary = outline on dark; ink = dark button for ivory sections. "white" is kept as an alias of primary. */
+  variant?: "primary" | "secondary" | "ink" | "white";
   className?: string;
   intent?: ContactContext["intent"];
   plan?: string;
@@ -16,18 +17,17 @@ interface CtaButtonProps {
 }
 
 const variantClasses: Record<NonNullable<CtaButtonProps["variant"]>, string> = {
-  primary:
-    "bg-brand-primary text-brand-navy hover:shadow-[0_0_30px_rgba(201,154,62,0.5)] hover:-translate-y-1",
-  secondary:
-    "bg-white/5 border border-white/10 text-white hover:bg-white/10 backdrop-blur-sm",
-  white: "bg-white text-brand-dark hover:bg-gray-100 hover:scale-105",
+  primary: "btn-gold",
+  white: "btn-gold",
+  secondary: "btn-ghost",
+  ink: "btn-ink",
 };
 
 export default function CtaButton({
   children,
   variant = "primary",
   className = "",
-  intent = "contact",
+  intent = "demo",
   plan,
   planName,
   planPrice,
@@ -37,6 +37,7 @@ export default function CtaButton({
 
   return (
     <button
+      type="button"
       onClick={() =>
         openModal({
           intent,
@@ -44,9 +45,10 @@ export default function CtaButton({
           planName,
           planPrice,
           source,
+          ...(intent === "demo" ? { title: "קבעו הדגמה", subtitle: "15 דקות. השאירו פרטים ונתאם מועד." } : {}),
         })
       }
-      className={`px-8 py-4 rounded-full font-bold text-lg transition-all transform flex items-center justify-center gap-2 ${variantClasses[variant]} ${className}`}
+      className={`${variantClasses[variant]} ${className}`}
     >
       {children}
     </button>

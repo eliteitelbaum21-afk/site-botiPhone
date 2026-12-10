@@ -17,7 +17,7 @@ const knowledgeLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-deep py-12 border-t border-white/5">
+    <footer className="bg-brand-deep py-12 border-t border-white/5 text-[15px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div className="col-span-1 md:col-span-1">
@@ -25,15 +25,12 @@ export default function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/botiphone-logo-white.svg" alt="BotiPhone" width={183} height={32} className="h-8 w-auto" />
             </Link>
-            <p className="text-gray-400 max-w-sm leading-relaxed">
-              מרכזיית ענן חכמה לעסקים בישראל: תפריט קולי, שלוחות, נציגים והקלטות,
-              ובוט קולי AI כשתרצו.
-            </p>
+            <p className="text-white/70 max-w-sm leading-relaxed font-semibold">הטלפון, הלקוחות והבוט. מערכת אחת.</p>
           </div>
 
           <nav aria-label="שירותים">
-            <h2 className="text-white font-bold mb-4 text-base">השירותים שלנו</h2>
-            <ul className="space-y-2 text-gray-400">
+            <h2 className="text-white font-bold mb-4 text-base">המערכת</h2>
+            <ul className="space-y-2 text-white/60">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="hover:text-brand-accent transition-colors">
@@ -46,7 +43,7 @@ export default function Footer() {
 
           <nav aria-label="מרכז ידע">
             <h2 className="text-white font-bold mb-4 text-base">מרכז ידע</h2>
-            <ul className="space-y-2 text-gray-400">
+            <ul className="space-y-2 text-white/60">
               {knowledgeLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="hover:text-brand-accent transition-colors">
@@ -59,7 +56,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-white font-bold mb-4 text-base">יצירת קשר</h2>
-            <ul className="space-y-3 text-gray-400">
+            <ul className="space-y-3 text-white/60">
               <li>
                 <a
                   href={`mailto:${site.email}`}
@@ -100,13 +97,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600 gap-4">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/50 gap-4">
           <p>
             © {new Date().getFullYear()} {site.legalName}. כל הזכויות שמורות.
-          </p>
-          <p className="text-gray-700 text-xs max-w-xl text-center md:text-end">
-            בוט טלפוני · מענה קולי חכם · קמפיין שיחות אוטומטי · מרכזיה בענן · מרכזייה וירטואלית
-            · מרכזייה לעסק
           </p>
         </div>
       </div>

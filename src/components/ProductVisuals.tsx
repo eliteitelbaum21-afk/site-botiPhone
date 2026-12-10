@@ -49,8 +49,8 @@ export function CallCenterVisual() {
       <div className="grid grid-cols-3 gap-3 mb-4 text-center">
         {[
           { v: "2", l: "בתור" },
-          { v: "94%", l: "נענו היום" },
-          { v: "0:18", l: "המתנה ממוצעת" },
+          { v: "2", l: "פנויים" },
+          { v: "1", l: "בשיחה" },
         ].map((s) => (
           <div key={s.l} className="rounded-xl bg-white/5 border border-white/10 p-3">
             <div className="text-2xl font-bold text-white">{s.v}</div>
