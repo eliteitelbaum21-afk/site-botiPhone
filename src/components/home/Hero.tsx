@@ -95,7 +95,7 @@ export default function Hero() {
           <Reveal className="lg:row-start-1 lg:col-start-1 lg:col-span-5 lg:self-start">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 lg:px-4 lg:py-2 rounded-full bg-white/5 border border-brand-primary/30">
               <span className="w-1.5 h-4 rounded-full bg-brand-primary" />
-              <span className="text-xs lg:text-sm font-medium text-brand-accent">מרכזיית ענן חכמה לעסקים</span>
+              <span className="text-xs lg:text-sm font-medium text-brand-accent">מרכזייה + CRM + עובד AI · מערכת אחת</span>
             </div>
           </Reveal>
 
@@ -115,8 +115,8 @@ export default function Hero() {
 
             <Reveal delay={0.2} className="order-2">
               <p className="text-base lg:text-lg text-gray-300 mb-6 leading-relaxed max-w-md">
-                מרכזייה יציבה: שלוחות, תפריט קולי, נציגים והקלטות, כמו שאתם מכירים.{" "}
-                <span className="text-white font-semibold">ובלחיצת כפתור משלבים AI.</span>
+                המרכזייה וה-CRM של העסק במערכת אחת,{" "}
+                <span className="text-white font-semibold">עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.</span>
               </p>
             </Reveal>
 

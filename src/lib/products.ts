@@ -21,7 +21,7 @@ export const products: ProductLink[] = [
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן ושומרים על המספר", group: "pbx" },
   { href: "/voice-bot", label: "בוט קולי AI", short: "נציג דיגיטלי שעונה בעברית", group: "smart" },
   { href: "/campaigns", label: "קמפיין שיחות אוטומטי", short: "חיוג יוצא עם סינון לידים", group: "smart" },
-  { href: "/crm", label: "CRM מובנה", short: "כרטיס לקוח שקופץ עם השיחה", group: "smart" },
+  { href: "/crm", label: "CRM מובנה", short: "CRM שממלא את עצמו מהשיחות", group: "smart" },
   { href: "/api-integrations", label: "API ואינטגרציות", short: "חיבור המרכזייה למערכות שלכם", group: "smart" },
 ];
 
