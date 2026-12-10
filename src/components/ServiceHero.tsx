@@ -1,54 +1,92 @@
 import type { ReactNode } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, Phone } from "lucide-react";
 import CtaButton from "./CtaButton";
 import Reveal from "./Reveal";
+import { site } from "@/lib/site";
 
 interface ServiceHeroProps {
+  /** short eyebrow, 2-3 words */
   badge: string;
   title: ReactNode;
+  /** one line, up to ~18 words */
   description: string;
+  /** up to 4 short check points under the CTA */
+  points?: string[];
   visual?: ReactNode;
+  /**
+   * Render `visual` as is, without the 4:3 glass frame
+   * (for scenes that bring their own SceneFrame). Default: framed.
+   */
+  bareVisual?: boolean;
+  /** extra action next to the CTAs (e.g. "▶ תשמעו את הבוט") */
+  extraAction?: ReactNode;
+  source?: string;
 }
 
-export default function ServiceHero({ badge, title, description, visual }: ServiceHeroProps) {
+export default function ServiceHero({
+  badge,
+  title,
+  description,
+  points,
+  visual,
+  bareVisual = false,
+  extraAction,
+  source = "service-hero",
+}: ServiceHeroProps) {
   return (
-    <section className="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden bg-grid">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-brand-primary/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className={`flex flex-col ${visual ? "lg:flex-row items-center gap-16" : "items-center text-center"}`}>
-          <div className={visual ? "flex-1" : "max-w-4xl mx-auto"}>
+    <section className="relative overflow-hidden pt-24 pb-14 lg:pt-36 lg:pb-24">
+      <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(70%_60%_at_50%_30%,black,transparent)] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] max-w-full h-[600px] bg-brand-secondary/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="container-site relative z-10">
+        <div className={visual ? "grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center" : "max-w-3xl mx-auto text-center"}>
+          <div className="min-w-0">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
-                <span className="flex h-2 w-2 rounded-full bg-brand-accent animate-pulse" />
-                <span className="text-sm font-medium text-gray-300">{badge}</span>
-              </div>
+              <p className="eyebrow mb-5">{badge}</p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-5">{title}</h1>
             </Reveal>
             <Reveal delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight">
-                {title}
-              </h1>
+              <p className={`text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mb-8 ${visual ? "" : "mx-auto"}`}>{description}</p>
             </Reveal>
-            <Reveal delay={0.2}>
-              <p className="text-lg md:text-xl text-gray-400 mb-10 leading-relaxed max-w-3xl">
-                {description}
-              </p>
-            </Reveal>
-            <Reveal delay={0.3}>
-              <div className={`flex ${visual ? "" : "justify-center"}`}>
-                <CtaButton variant="primary" className="w-full sm:w-auto" intent="contact" source="service-hero">
-                  דברו עם מומחה
-                  <ArrowLeft className="w-5 h-5" />
+            <Reveal delay={0.15}>
+              <div className={`flex flex-wrap gap-3 ${visual ? "" : "justify-center"}`}>
+                <CtaButton variant="primary" intent="demo" source={source} className="w-full sm:w-auto">
+                  קבעו הדגמה <ArrowLeft className="w-5 h-5" />
                 </CtaButton>
+                <a href={`tel:${site.phoneIntl}`} className="btn-ghost flex-1 sm:flex-none">
+                  <Phone className="w-5 h-5 text-brand-accent" />
+                  <span dir="ltr">{site.phone}</span>
+                </a>
+                {extraAction}
               </div>
             </Reveal>
+            {points && points.length > 0 && (
+              <Reveal delay={0.2}>
+                <ul className={`mt-7 grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-lg text-[13px] min-[380px]:text-sm sm:text-[15px] text-white/80 ${visual ? "" : "mx-auto text-right"}`}>
+                  {points.map((p) => (
+                    <li key={p} className="flex items-start gap-2 min-w-0 leading-snug">
+                      <span className="w-5 h-5 mt-px rounded-full bg-brand-primary/20 flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 text-brand-accent" />
+                      </span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
           </div>
           {visual && (
-            <div className="flex-1 w-full">
-              <Reveal y={40}>
-                <div className="relative rounded-3xl overflow-hidden glass-panel border border-white/10 aspect-square md:aspect-[4/3] flex items-center justify-center p-8">
-                  <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10" />
-                  {visual}
-                </div>
+            <div className="w-full min-w-0">
+              <Reveal y={24} delay={0.1}>
+                {bareVisual ? (
+                  visual
+                ) : (
+                  <div className="relative rounded-3xl overflow-hidden card-lux aspect-square md:aspect-[4/3] flex items-center justify-center p-6 sm:p-8">
+                    <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10" />
+                    {visual}
+                  </div>
+                )}
               </Reveal>
             </div>
           )}

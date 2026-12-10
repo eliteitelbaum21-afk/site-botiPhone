@@ -1,28 +1,36 @@
+import { ArrowLeft, Phone } from "lucide-react";
 import CtaButton from "./CtaButton";
 import Reveal from "./Reveal";
+import { site } from "@/lib/site";
 
 interface CtaSectionProps {
   title?: string;
   subtitle?: string;
 }
 
+/** Closing band: deep navy with a gold spotlight, gold primary + phone. */
 export default function CtaSection({
-  title = "מוכנים לשדרג את התקשורת בעסק?",
-  subtitle = "מרכזייה יציבה עם ניהול נציגים מתקדם, סיכומי שיחה ו-AI מובנה — בפלטפורמה אחת. דברו איתנו ונחזור אליכם בהקדם.",
+  title = "הטלפון, הלקוחות והבוט. מערכת אחת.",
+  subtitle = "15 דקות של הדגמה, ותראו איך זה עובד אצלכם.",
 }: CtaSectionProps) {
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/20 to-brand-secondary/20" />
-      <div className="max-w-4xl mx-auto px-4 relative z-10">
+    <section className="relative overflow-hidden bg-brand-deep section-pad">
+      <div className="absolute inset-x-0 top-0 hairline-gold" />
+      <div className="absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_100%,rgba(201,154,62,0.28),transparent_70%)] pointer-events-none" />
+      <div className="container-site relative text-center">
         <Reveal>
-          <div className="text-center glass-panel p-8 md:p-12 rounded-3xl border border-white/20">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">{title}</h2>
-            <p className="text-lg md:text-xl text-gray-300 mb-10">{subtitle}</p>
-            <div className="flex justify-center">
-              <CtaButton variant="white" intent="contact" source="cta-section">
-                דברו עם מומחה
-              </CtaButton>
-            </div>
+          <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto">
+            {title}
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mx-auto">{subtitle}</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <CtaButton variant="primary" intent="demo" source="cta-section">
+              קבעו הדגמה <ArrowLeft className="w-5 h-5" />
+            </CtaButton>
+            <a href={`tel:${site.phoneIntl}`} className="btn-ghost">
+              <Phone className="w-5 h-5 text-brand-accent" />
+              <span dir="ltr">{site.phone}</span>
+            </a>
           </div>
         </Reveal>
       </div>

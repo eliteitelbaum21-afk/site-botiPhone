@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { CalendarClock, FileAudio, ListTree, MessageSquareText, PhoneMissed, ShieldBan } from "lucide-react";
+import IvrTreeScene from "@/components/scenes/IvrTreeScene";
+import { CalendarClock, FileAudio, ListTree, MessageSquareText, MoonStar, PhoneMissed } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
-import { IvrVisual } from "@/components/ProductVisuals";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "מערכת IVR לעסק — מענה קולי ותפריט \"הקש 1\"",
   description:
-    "מערכת IVR ומענה קולי לעסק: תפריט \"לשירות הקש 1\", פתיחים מטקסט, מוזיקת המתנה, ניתוב שיחות לפי שעות פעילות ושבת, שלוחות ורשימה שחורה. מגדירים מהדפדפן, בלי טכנאי.",
+    "מערכת IVR ומענה קולי לעסק: \"לשירות הקש 1\", פתיחים מטקסט, מוזיקת המתנה וניתוב שיחות לפי שעות, שבת ומה שהמתקשר אומר. מגדירים מהדפדפן.",
   alternates: { canonical: "/ivr" },
   openGraph: {
     title: "מערכת IVR לעסק — מענה קולי ותפריט \"הקש 1\" | BotiPhone",
@@ -17,43 +17,19 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  {
-    icon: <ListTree className="w-6 h-6" />,
-    title: "תפריט \"הקש 1, הקש 2\"",
-    description: "תפריטים ותתי-תפריטים בכמה רמות שרוצים. כל מקש מוביל לנציג, לקבוצה, להודעה או לתפריט נוסף.",
-  },
-  {
-    icon: <FileAudio className="w-6 h-6" />,
-    title: "פתיחים מטקסט, בלי אולפן",
-    description: "כותבים את ההודעה והמערכת הופכת אותה לקול בעברית. אפשר גם להעלות קובץ מוקלט או להקליט מהטלפון.",
-  },
-  {
-    icon: <CalendarClock className="w-6 h-6" />,
-    title: "ניתוב לפי שעות וימים",
-    description: "בשעות העבודה השיחה מגיעה לנציגים. בערב, בשבת ובחג המתקשר שומע הודעה מתאימה.",
-  },
-  {
-    icon: <PhoneMissed className="w-6 h-6" />,
-    title: "הודעה קולית כשאין מענה",
-    description: "כשאף אחד לא עונה, המתקשר משאיר הודעה. ההודעה נשמרת ומתומללת, כך שאפשר לקרוא אותה.",
-  },
-  {
-    icon: <ShieldBan className="w-6 h-6" />,
-    title: "רשימה לבנה ושחורה",
-    description: "חוסמים מספרים מטרידים, או נותנים ללקוחות VIP מסלול מהיר ישר לנציג.",
-  },
-  {
-    icon: <MessageSquareText className="w-6 h-6" />,
-    title: "רוצים בלי \"הקש\"? יש גם AI",
-    description: "אותו תפריט יכול להבין דיבור חופשי: המתקשר אומר מה הוא צריך, והבוט מנתב אותו למקום הנכון.",
-  },
+  { icon: <ListTree />, title: "תפריט \"הקש 1, הקש 2\"", description: "כמה רמות שרוצים. כל מקש מוביל ליעד." },
+  { icon: <FileAudio />, title: "פתיח מטקסט, בלי אולפן", description: "כותבים, והמערכת מקריאה בעברית." },
+  { icon: <CalendarClock />, title: "ניתוב לפי שעה ומחייג", description: "שעות עבודה, ערב, ו-VIP ישר לנציג." },
+  { icon: <MoonStar />, title: "הודעה בשבת ובחג", description: "המתקשר שומע הודעה, לא צלצול בלי סוף." },
+  { icon: <PhoneMissed />, title: "תא קולי מתומלל", description: "ההודעה נשמרת, ואפשר לקרוא אותה." },
+  { icon: <MessageSquareText />, title: "או בוט שמבין דיבור", description: "המתקשר אומר מה הוא צריך, והבוט מנתב." },
 ];
 
 const steps = [
-  { title: "כותבים את הפתיח", description: "\"שלום, הגעתם ל...\". המערכת מקריאה אותו בקול טבעי בעברית." },
-  { title: "מגדירים מקשים", description: "1 לשירות, 2 למכירות, 0 למזכירות. לכל מקש בוחרים לאן הוא מוביל." },
-  { title: "מוסיפים שעות פעילות", description: "מה קורה בשעות העבודה, ומה המתקשר שומע בערב ובשבת." },
-  { title: "שומרים, וזה באוויר", description: "השינוי עובד מהשיחה הבאה. בלי טכנאי ובלי להמתין." },
+  { title: "כותבים את הפתיח", description: "\"שלום, הגעתם ל...\" והמערכת מקריאה." },
+  { title: "מגדירים מקשים", description: "1 לשירות, 2 למכירות, 0 למזכירות." },
+  { title: "מוסיפים שעות פעילות", description: "מה שומעים בערב ובשבת." },
+  { title: "שומרים, וזה באוויר", description: "עובד מהשיחה הבאה." },
 ];
 
 const faq = [
@@ -93,21 +69,13 @@ export default function IvrPage() {
       badge="מענה קולי · IVR"
       title={
         <>
-          מערכת IVR לעסק: <br className="hidden md:block" />
-          <span className="text-gradient">כל שיחה מגיעה למקום הנכון</span>
+          מערכת IVR לעסק: <span className="text-gradient">כל שיחה מגיעה למקום הנכון</span>
         </>
       }
-      description={'מענה קולי מקצועי עם "לשירות הקש 1", פתיחים מוקלטים מטקסט, ניתוב לפי שעות פעילות והודעות בשבת. מגדירים לבד מהדפדפן.'}
-      visual={<IvrVisual />}
-      intro={{
-        title: "למה לעסק צריך מענה קולי?",
-        body: (
-          <p>
-            לקוח שמתקשר ושומע פתיח מסודר מבין שהגיע לעסק מקצועי. התפריט מפנה כל שיחה ישר לאדם הנכון,
-            עונה לבד על שאלות פשוטות כמו שעות וכתובת, ודואג שגם בערב ובשבת המתקשר ישמע הודעה ולא צלצול בלי סוף.
-          </p>
-        ),
-      }}
+      description={'"לשירות הקש 1", פתיחים מטקסט וניתוב לפי שעה, מחייג או מה שנאמר.'}
+      points={["פתיח מטקסט, בלי אולפן", "ניתוב לפי שעה ומחייג", "הודעה בשבת ובחג", "או בוט שמבין דיבור"]}
+      visual={<IvrTreeScene />}
+      bareVisual
       featuresTitle="כל מה שצריך ממענה קולי"
       features={features}
       stepsTitle="בונים תפריט בארבעה צעדים"
@@ -115,7 +83,7 @@ export default function IvrPage() {
       faqTitle="שאלות נפוצות על תפריט קולי"
       faq={faq}
       ctaTitle="רוצים מענה קולי מקצועי?"
-      ctaSubtitle="נבנה איתכם את התפריט, נכתוב יחד את הפתיחים ונעלה אותו לאוויר."
+      ctaSubtitle="נבנה איתכם את התפריט, נכתוב יחד את הפתיחים ונעלה לאוויר."
     />
   );
 }

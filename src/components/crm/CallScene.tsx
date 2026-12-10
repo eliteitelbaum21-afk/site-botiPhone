@@ -119,6 +119,37 @@ export default function CallScene({ compact = false }: { compact?: boolean }) {
             {ended && <CheckCircle2 className="h-4 w-4 text-brand-accent" />}
           </div>
 
+          {/* ghost card: the skeleton of the customer card, so the screen is never empty before the call lands */}
+          <div
+            aria-hidden
+            className={`absolute inset-x-3 sm:inset-x-4 top-[3.9rem] bottom-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-opacity duration-500 ${
+              cardOn ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div className="space-y-1.5">
+                <div className="h-3 w-20 rounded bg-white/5" />
+                <div className="h-2.5 w-28 rounded bg-white/5" />
+              </div>
+              <div className="h-4 w-14 rounded-full bg-white/5" />
+            </div>
+            <div className="h-7 rounded-lg bg-white/5 mb-2" />
+            <div className="h-[86px] sm:h-[92px] mb-2 space-y-1.5">
+              <div className="h-5 w-3/4 rounded-lg bg-white/5" />
+              <div className="h-5 w-1/2 rounded-lg bg-white/5 ms-auto" />
+              <div className="h-5 w-2/3 rounded-lg bg-white/5" />
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 mb-2">
+              {FIELDS.map((f) => (
+                <div key={f.label} className="rounded-md border border-white/5 px-2 py-1.5 space-y-1">
+                  <div className="h-2 w-10 rounded bg-white/5" />
+                  <div className="h-2.5 w-14 rounded bg-white/5" />
+                </div>
+              ))}
+            </div>
+            <div className="h-7 rounded-lg bg-white/5" />
+          </div>
+
           {/* customer card */}
           <AnimatePresence>
             {cardOn && (

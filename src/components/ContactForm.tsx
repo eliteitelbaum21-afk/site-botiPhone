@@ -171,7 +171,7 @@ export default function ContactForm({
           </>
         )}
       </button>
-      <p className="text-xs text-center text-gray-400">בלי התחייבות. נחזור אליכם תוך 24 שעות.</p>
+      <p className="text-xs text-center text-gray-400">נחזור אליכם ביום העבודה הקרוב.</p>
     </form>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Bot, X, Send, Loader2, CheckCircle2, ChevronDown } from "lucide-react";
+import { CHAT_TOGGLE_EVENT } from "./FloatingCta";
 
 interface Message {
   role: "user" | "assistant";
@@ -23,6 +24,13 @@ export default function ChatWidget() {
   const [leadCaptured, setLeadCaptured] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // the mobile dock (FloatingCta) opens the chat through a window event
+  useEffect(() => {
+    const toggle = () => setOpen((v) => !v);
+    window.addEventListener(CHAT_TOGGLE_EVENT, toggle);
+    return () => window.removeEventListener(CHAT_TOGGLE_EVENT, toggle);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -110,7 +118,7 @@ export default function ChatWidget() {
     <>
       {/* Chat panel */}
       <div
-        className={`fixed bottom-24 right-5 z-50 w-[340px] max-w-[calc(100vw-2.5rem)] flex flex-col rounded-2xl shadow-2xl shadow-black/40 border border-white/10 bg-[#0f1117] overflow-hidden transition-all duration-300 ${
+        className={`fixed bottom-20 md:bottom-24 right-3 md:right-5 z-50 w-[340px] max-w-[calc(100vw-1.5rem)] flex flex-col rounded-2xl shadow-2xl shadow-black/40 border border-white/10 bg-[#0f1117] overflow-hidden transition-all duration-300 ${
           open
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-4 pointer-events-none"
@@ -213,14 +221,14 @@ export default function ChatWidget() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-brand-accent to-brand-primary text-brand-navy shadow-lg shadow-brand-primary/40 flex items-center justify-center hover:scale-110 transition-transform"
+        className="hidden md:flex fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-gradient-to-b from-[#dcb664] to-brand-primary text-brand-navy shadow-lg shadow-black/30 items-center justify-center hover:brightness-110 transition"
         aria-label={open ? "סגור צ'אט" : "פתח צ'אט"}
       >
         {open ? (
-          <X className="w-6 h-6 text-white" />
+          <X className="w-6 h-6 text-brand-navy" />
         ) : (
           <>
-            <Bot className="w-6 h-6 text-white" />
+            <Bot className="w-6 h-6 text-brand-navy" />
             {unread > 0 && (
               <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">
                 {unread}

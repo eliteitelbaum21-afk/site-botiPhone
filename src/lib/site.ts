@@ -2,13 +2,13 @@ export const site = {
   name: "BotiPhone",
   legalName: "BotiPhone Management",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.botiphone.com",
-  tagline: "מרכזיית ענן חכמה",
+  tagline: "הטלפון, הלקוחות והבוט. מערכת אחת.",
   description:
-    "BotiPhone — מרכזייה לעסק בענן: תפריט קולי, שלוחות, נציגים ותור המתנה, הקלטת שיחות ודוחות, עם ניוד המספר הקיים. וכשרוצים: בוט קולי AI, קמפיינים יוצאים, CRM ו-API.",
+    "בוטיפון היא המרכזייה וה-CRM של העסק במערכת אחת, עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.",
   phone: "03-9306454",
   phoneIntl: "+97239306454",
   whatsapp: "972527686857",
-  email: "support@botiphone.com",
+  email: "eli@botiphone.com",
   address: "תל אביב, ישראל",
   appUrl: "https://pbx.botiphone.com/",
   /** TODO: לאשר — a number visitors can call to talk to the bot. Shown next to the demo player when set. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowLeft,
   BarChart3,
@@ -11,11 +12,10 @@ import {
   ListChecks,
   MapPin,
   MessageSquareText,
-  Mic,
+  Phone,
   PhoneMissed,
   PhoneOutgoing,
   Search,
-  ShieldCheck,
   Sparkles,
   Workflow,
 } from "lucide-react";
@@ -29,12 +29,12 @@ import CallScene from "@/components/crm/CallScene";
 import SchedulingRoomDemo from "@/components/crm/SchedulingRoomDemo";
 import { absoluteUrl, site } from "@/lib/site";
 
-const TITLE = `מערכת CRM עם מרכזייה ו-AI — ה-CRM שממלא את עצמו מהשיחות | ${site.name}`;
+const TITLE = `מערכת CRM עם מרכזייה ו-AI — CRM שממלא את עצמו | ${site.name}`;
 const DESCRIPTION =
-  "CRM שמחובר לטלפון של העסק: כרטיס לקוח קופץ בשיחה, כל שיחה מוקלטת, מתומללת ומסוכמת לבד, השדות מתמלאים מהשיחה, והבוט עונה, מתקשר ומתאם פגישות.";
+  "מערכת CRM שמחוברת לטלפון של העסק: כרטיס לקוח קופץ בשיחה, הקלטה, תמלול וסיכום נכנסים לבד, והבוט עונה, מתקשר ומתאם פגישות.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/crm" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: absoluteUrl("/crm") },
@@ -67,12 +67,10 @@ const botInCrm = [
 ];
 
 const fits = [
-  { icon: ClipboardCheck, text: "שדות לפי העסק שלך, ותבניות מוכנות לענפים, כמו תיווך" },
-  { icon: MapPin, text: "רשימות מובנות של ערים ורחובות בישראל" },
-  { icon: FileSpreadsheet, text: "ייבוא מאקסל ומיזוג כפולים, ומתחילים לעבוד ביום הראשון" },
-  { icon: Mic, text: "בוט שעונה במשפטים מוקלטים בלבד, למי שלא רוצה קול מלאכותי" },
-  { icon: Workflow, text: "אוטומציות: שיוך לנציג, מיילים, סדרות מעקב והתראות" },
-  { icon: ShieldCheck, text: "שומרים על המספר הקיים. בלי חומרה ובלי טכנאי" },
+  { icon: ClipboardCheck, text: "תבניות לפי ענף, כמו תיווך" },
+  { icon: MapPin, text: "ערים ורחובות בישראל, מובנים" },
+  { icon: FileSpreadsheet, text: "ייבוא מאקסל ומיזוג כפולים" },
+  { icon: Workflow, text: "אוטומציות: שיוך, מיילים ומעקב" },
 ];
 
 const faq: FaqItem[] = [
@@ -106,52 +104,48 @@ export default function CrmPage() {
   return (
     <>
       {/* 1. Hero + the show moment */}
-      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden bg-grid">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-brand-primary/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          <div className="flex-1 text-center lg:text-right">
+      <section className="relative overflow-hidden pt-24 pb-14 lg:pt-36 lg:pb-24">
+        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(70%_60%_at_50%_30%,black,transparent)] pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] max-w-full h-[600px] bg-brand-secondary/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="container-site relative z-10 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center">
+          <div className="min-w-0">
             <Reveal>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
-                <span className="flex h-2 w-2 rounded-full bg-brand-accent animate-pulse" />
-                <span className="text-sm font-medium text-gray-300">מרכזייה + CRM + עובד AI · מערכת אחת</span>
-              </div>
+              <p className="eyebrow mb-5">CRM ולידים</p>
             </Reveal>
-            <Reveal delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight">
-                ה-CRM <span className="text-gradient">שממלא את עצמו</span> מהשיחות
+            <Reveal delay={0.05}>
+              <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-6xl font-black tracking-tight mb-5">
+                מערכת CRM <span className="text-gradient">שממלאת את עצמה</span> מהשיחות
               </h1>
             </Reveal>
-            <Reveal delay={0.2}>
-              <p className="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                בוטיפון היא המרכזייה וה-CRM של העסק במערכת אחת, עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.
+            <Reveal delay={0.1}>
+              <p className="text-base sm:text-lg text-white/70 mb-8 leading-relaxed max-w-xl">
+                כרטיס הלקוח קופץ בשיחה, וכל שיחה נרשמת בו לבד.
               </p>
             </Reveal>
-            <Reveal delay={0.3}>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <CtaButton variant="primary" intent="demo" source="crm-hero">
+            <Reveal delay={0.15}>
+              <div className="flex flex-wrap gap-3">
+                <CtaButton variant="primary" intent="demo" source="crm-hero" className="w-full sm:w-auto">
                   קבעו הדגמה
                   <ArrowLeft className="w-5 h-5" />
                 </CtaButton>
-                <a
-                  href="#no-typing"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition"
-                >
-                  איך זה עובד
+                <a href={`tel:${site.phoneIntl}`} className="btn-ghost flex-1 sm:flex-none">
+                  <Phone className="w-5 h-5 text-brand-accent" />
+                  <span dir="ltr">{site.phone}</span>
                 </a>
               </div>
             </Reveal>
-            <Reveal delay={0.4}>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-sm text-gray-400">
-                {["כרטיס קופץ בשיחה", "תמלול וסיכום לבד", "שדות מתמלאים מהשיחה"].map((t) => (
-                  <li key={t} className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-brand-accent" /> {t}
+            <Reveal delay={0.2}>
+              <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-lg text-[13px] min-[380px]:text-sm sm:text-[15px] text-white/80">
+                {["כרטיס קופץ בשיחה", "תמלול וסיכום לבד", "שדות מתמלאים מהשיחה", "תמיד יש צעד הבא"].map((t) => (
+                  <li key={t} className="flex items-start gap-2 leading-snug">
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 text-brand-accent shrink-0" /> {t}
                   </li>
                 ))}
               </ul>
             </Reveal>
           </div>
-          <div className="flex-1 w-full">
-            <Reveal y={40}>
+          <div className="w-full min-w-0">
+            <Reveal y={24} delay={0.1}>
               <div className="relative">
                 <div className="absolute -inset-y-10 inset-x-0 bg-brand-primary/10 blur-3xl rounded-full pointer-events-none" />
                 <CallScene />
@@ -162,21 +156,21 @@ export default function CrmPage() {
       </section>
 
       {/* 2. No typing: before / after */}
-      <section id="no-typing" className="py-20 bg-brand-dark scroll-mt-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="no-typing" className="section-pad bg-brand-dark scroll-mt-24">
+        <div className="container-site">
           <Reveal>
-            <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
+            <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-center mb-4">
               השיחה נגמרה. <span className="text-gradient">הכרטיס כבר מעודכן.</span>
             </h2>
-            <div className="mb-12" />
+            <div className="mb-8 sm:mb-12" />
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-3 md:gap-6">
             <Reveal>
-              <div className="h-full rounded-3xl bg-white/[0.03] border border-white/10 p-7">
-                <div className="flex items-center gap-2 text-gray-400 font-bold mb-5">
+              <div className="h-full rounded-3xl bg-white/[0.03] border border-white/10 p-5 sm:p-7">
+                <div className="flex items-center gap-2 text-white/60 font-bold mb-5">
                   <Keyboard className="w-5 h-5" /> בלי בוטיפון
                 </div>
-                <ul className="space-y-3 text-gray-400 text-lg">
+                <ul className="space-y-2.5 text-white/60 text-base sm:text-lg">
                   <li>• מקלידים מהזיכרון</li>
                   <li>• &quot;מה הוא אמר על התקציב?&quot;</li>
                   <li>• שיחה שלא נענתה נעלמת</li>
@@ -184,11 +178,11 @@ export default function CrmPage() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="h-full rounded-3xl bg-brand-primary/10 border border-brand-primary/30 p-7">
+              <div className="h-full rounded-3xl bg-brand-primary/10 border border-brand-primary/30 p-5 sm:p-7">
                 <div className="flex items-center gap-2 text-brand-accent font-bold mb-5">
                   <Sparkles className="w-5 h-5" /> עם בוטיפון
                 </div>
-                <ul className="space-y-3 text-gray-100 text-lg">
+                <ul className="space-y-2.5 text-white text-base sm:text-lg">
                   <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> הקלטה, תמלול וסיכום בכרטיס</li>
                   <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> השדות מתמלאים מהשיחה</li>
                   <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 mt-1 text-brand-accent shrink-0" /> בפעם הבאה, הכול קופץ מול העיניים</li>
@@ -200,25 +194,27 @@ export default function CrmPage() {
       </section>
 
       {/* 3. No lead falls: one lead's morning */}
-      <section className="py-20 bg-brand-deep">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-pad bg-brand-deep">
+        <div className="container-site">
           <Reveal>
-            <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
+            <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-center mb-4">
               אף ליד <span className="text-gradient">לא נופל בין הכיסאות</span>
             </h2>
-            <p className="text-center text-gray-400 text-lg max-w-2xl mx-auto mb-14">בוקר אחד של ליד אחד. מה קורה כשכולם עסוקים.</p>
+            <p className="text-center text-white/60 text-lg max-w-2xl mx-auto mb-14">בוקר אחד של ליד אחד. מה קורה כשכולם עסוקים.</p>
           </Reveal>
-          <ol className="relative grid gap-6 md:grid-cols-5">
+          <ol className="relative grid gap-4 md:gap-6 md:grid-cols-5">
             <div className="hidden md:block absolute top-7 right-[10%] left-[10%] h-px bg-gradient-to-l from-brand-primary/60 via-brand-accent/40 to-brand-secondary/60" />
             {leadDay.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.12}>
-                <li className="relative text-center">
-                  <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-brand-card border border-white/10 flex items-center justify-center relative z-10">
-                    <s.icon className="w-6 h-6 text-brand-accent" />
+                <li className="relative grid grid-cols-[3rem_1fr] gap-x-3 items-center md:block md:text-center">
+                  <div className="md:mx-auto md:mb-4 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-brand-card border border-white/10 flex items-center justify-center relative z-10">
+                    <s.icon className="w-5 h-5 md:w-6 md:h-6 text-brand-accent" />
                   </div>
-                  <div className="text-xs text-brand-accent font-bold mb-1">{s.time}</div>
-                  <h3 className="text-lg font-bold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{s.text}</p>
+                  <div className="min-w-0">
+                    <div className="text-xs text-brand-accent font-bold mb-0.5">{s.time}</div>
+                    <h3 className="text-base md:text-lg font-bold text-white">{s.title}</h3>
+                    <p className="text-sm text-white/60 leading-relaxed">{s.text}</p>
+                  </div>
                 </li>
               </Reveal>
             ))}
@@ -227,24 +223,24 @@ export default function CrmPage() {
       </section>
 
       {/* 4. Scheduling rooms */}
-      <section className="py-20 bg-brand-dark">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <section className="section-pad bg-brand-dark">
+        <div className="container-site grid lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <div>
               <div className="inline-flex items-center gap-2 text-brand-accent font-bold mb-4">
                 <CalendarCheck className="w-5 h-5" /> חדרי תיאום
               </div>
-              <h2 className="text-3xl md:text-5xl font-black mb-5 leading-tight">
+              <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5 leading-tight">
                 הבוט מתאם. <span className="text-gradient">אתם מגיעים.</span>
               </h2>
-              <p className="text-lg text-gray-300 leading-relaxed mb-6">
+              <p className="text-lg text-white/75 leading-relaxed mb-6">
                 הבוט מתקשר לכל אחד, מוצא זמן שנוח לו, ומכניס ליומן.
               </p>
 
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="rounded-3xl glass-panel border border-white/10 p-5 sm:p-7">
+            <div className="rounded-3xl card-lux border border-white/10 p-5 sm:p-7">
               <SchedulingRoomDemo />
             </div>
           </Reveal>
@@ -252,23 +248,25 @@ export default function CrmPage() {
       </section>
 
       {/* 5. The bot works inside the CRM */}
-      <section className="py-20 bg-brand-deep">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-pad bg-brand-deep">
+        <div className="container-site">
           <Reveal>
-            <h2 className="text-3xl md:text-5xl font-black text-center mb-4">
+            <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-center mb-4">
               עובד AI <span className="text-gradient">שיושב בתוך ה-CRM</span>
             </h2>
-            <div className="mb-12" />
+            <div className="mb-8 sm:mb-12" />
           </Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-3 md:gap-6">
             {botInCrm.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.1}>
-                <div className="glass-panel h-full p-7 rounded-2xl border border-white/5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-primary/15 flex items-center justify-center mb-5">
-                    <c.icon className="w-6 h-6 text-brand-accent" />
+                <div className="card-lux h-full p-5 sm:p-7 flex md:block items-start gap-4">
+                  <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-brand-primary/15 flex items-center justify-center md:mb-5">
+                    <c.icon className="w-5 h-5 md:w-6 md:h-6 text-brand-accent" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{c.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{c.text}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-base md:text-xl font-bold text-white mb-1 md:mb-3">{c.title}</h3>
+                    <p className="text-sm md:text-base text-white/60 leading-relaxed">{c.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -277,10 +275,10 @@ export default function CrmPage() {
       </section>
 
       {/* 6. Ask in Hebrew + reports */}
-      <section className="py-20 bg-brand-dark">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+      <section className="section-pad bg-brand-dark">
+        <div className="container-site grid lg:grid-cols-2 gap-10 items-center">
           <Reveal>
-            <div className="rounded-3xl glass-panel border border-white/10 p-6">
+            <div className="rounded-3xl card-lux border border-white/10 p-6">
               <div className="flex items-center gap-2 rounded-xl bg-brand-deep/80 border border-white/10 px-4 py-3 mb-4">
                 <Search className="w-4 h-4 text-brand-accent" />
                 <span className="text-sm text-white">מי התעניין בדירת 4 חדרים בבית שמש החודש?</span>
@@ -290,7 +288,7 @@ export default function CrmPage() {
                   <div key={r} className="text-xs rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-gray-200">{r}</div>
                 ))}
               </div>
-              <div className="text-xs text-gray-400 mb-2 font-bold">משפך לידים החודש</div>
+              <div className="text-xs text-white/60 mb-2 font-bold">משפך לידים החודש</div>
               {[
                 { l: "לידים חדשים", w: 100 },
                 { l: "שיחה ראשונה", w: 78 },
@@ -298,7 +296,7 @@ export default function CrmPage() {
                 { l: "עסקה", w: 21 },
               ].map((f) => (
                 <div key={f.l} className="flex items-center gap-3 mb-1.5">
-                  <span className="w-24 text-[11px] text-gray-400">{f.l}</span>
+                  <span className="w-24 text-[11px] text-white/60">{f.l}</span>
                   <div className="flex-1 h-3 rounded-full bg-white/5 overflow-hidden">
                     <div className="h-full rounded-full bg-gradient-to-l from-brand-primary to-brand-secondary" style={{ width: `${f.w}%` }} />
                   </div>
@@ -311,13 +309,13 @@ export default function CrmPage() {
               <div className="inline-flex items-center gap-2 text-brand-accent font-bold mb-4">
                 <BarChart3 className="w-5 h-5" /> שאל בעברית · דוחות
               </div>
-              <h2 className="text-3xl md:text-5xl font-black mb-5 leading-tight">
+              <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5 leading-tight">
                 רואים בדיוק <span className="text-gradient">איפה הלידים נופלים</span>
               </h2>
-              <p className="text-lg text-gray-300 leading-relaxed mb-6">
+              <p className="text-lg text-white/75 leading-relaxed mb-6">
                 שואלים בעברית ומקבלים רשימה. משפך, סיבות אובדן, ואיזו מודעה מביאה לקוחות.
               </p>
-              <div className="flex items-center gap-2 text-gray-400">
+              <div className="flex items-center gap-2 text-white/60">
                 <MessageSquareText className="w-5 h-5 text-brand-accent" /> ועוזר AI שמבצע משימות: &quot;תסכם לי את הלידים מהשבוע&quot;
               </div>
             </div>
@@ -325,42 +323,20 @@ export default function CrmPage() {
         </div>
       </section>
 
-      {/* 7. One system */}
-      <section className="py-20 bg-brand-deep">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Reveal>
-            <h2 className="text-3xl md:text-5xl font-black mb-4">
-              הטלפון, הלקוחות והבוט. <span className="text-gradient">מערכת אחת.</span>
-            </h2>
-            <div className="mb-12" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-              {["מרכזייה בענן", "CRM ולידים", "עובד AI"].map((b, i) => (
-                <div key={b} className="flex items-center gap-4">
-                  <div className="glass-panel rounded-2xl border border-white/10 px-8 py-6 text-xl font-bold text-white min-w-[180px]">{b}</div>
-                  {i < 2 && <span className="text-3xl text-brand-accent font-black">+</span>}
-                </div>
-              ))}
-              <span className="text-3xl text-brand-accent font-black">=</span>
-              <div className="rounded-2xl bg-brand-primary text-brand-navy px-8 py-6 text-xl font-black">בוטיפון</div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* 8. Fits your business */}
-      <section className="py-20 bg-brand-dark">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-pad bg-brand-ivory text-brand-dark">
+        <div className="container-site">
           <Reveal>
-            <h2 className="text-3xl md:text-4xl font-black text-center mb-12">מותאם לעסק שלך, מהיום הראשון</h2>
+            <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl font-extrabold tracking-tight text-center mb-10">מותאם לעסק שלך, מהיום הראשון</h2>
           </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {fits.map((f, i) => (
-              <Reveal key={f.text} delay={i * 0.06}>
-                <div className="flex items-start gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-5 h-full">
-                  <f.icon className="w-5 h-5 text-brand-accent shrink-0 mt-0.5" />
-                  <span className="text-gray-200">{f.text}</span>
+              <Reveal key={f.text} delay={i * 0.04} className="h-full">
+                <div className="card-ivory h-full p-4 sm:p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-dark text-brand-accent mb-3">
+                    <f.icon className="w-5 h-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="block text-[15px] sm:text-base font-bold leading-snug">{f.text}</span>
                 </div>
               </Reveal>
             ))}
@@ -368,25 +344,24 @@ export default function CrmPage() {
         </div>
       </section>
 
-      {/* 9. Recording law (careful wording) */}
-      <section className="py-14 bg-brand-deep">
-        <div className="max-w-4xl mx-auto px-4">
-          <Reveal>
-            <div className="rounded-3xl border border-brand-primary/30 bg-brand-primary/5 p-7 md:p-9">
-              <h2 className="text-2xl font-bold text-white mb-3">חוק הקלטת השיחות</h2>
-              <p className="text-gray-300 leading-relaxed">
-                החוק צפוי להיכנס לתוקף במרץ 2027, ויחול על סוגי עסקאות מסוימים שנסגרות בטלפון. חל עליכם? אצלנו כל שיחה ממילא
-                מוקלטת, נשמרת בענן, ואפשר לשלוף אותה מכרטיס הלקוח.
-              </p>
-              <p className="text-xs text-gray-500 mt-4">המידע כללי ואינו ייעוץ משפטי. תחולת החוק תלויה בסוג העסקה.</p>
-            </div>
-          </Reveal>
+      {/* 9. Recording law: one line, details on /call-recording#law */}
+      <section className="bg-brand-deep py-8">
+        <div className="container-site">
+          <Link
+            href="/call-recording#law"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[15px] sm:text-base"
+          >
+            <span className="text-white/80">חוק הקלטת השיחות בדרך.</span>
+            <span className="inline-flex items-center gap-1 font-bold text-brand-accent hover:text-white transition-colors">
+              מה זה אומר לכם <ArrowLeft className="w-4 h-4" />
+            </span>
+          </Link>
         </div>
       </section>
 
       <DemoSection page="/crm" />
       <VideoSection page="/crm" />
-      <FaqSection items={faq} />
+      <FaqSection items={faq} title="שאלות נפוצות על מערכת CRM" />
       <CtaSection
         title="רוצים לראות את השיחה שלכם הופכת לכרטיס?"
         subtitle="15 דקות של הדגמה. מתקשרים, הכרטיס קופץ, מנתקים, והכול כבר כתוב."

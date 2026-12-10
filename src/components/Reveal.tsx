@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface RevealProps {
@@ -10,13 +10,15 @@ interface RevealProps {
   y?: number;
 }
 
-export default function Reveal({ children, delay = 0, className, y = 24 }: RevealProps) {
+/** Fade-up on first view. Delay is capped so long grids don't lag; no offset under reduced motion. */
+export default function Reveal({ children, delay = 0, className, y = 16 }: RevealProps) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: "easeOut" }}
+      transition={{ duration: 0.5, delay: Math.min(delay, 0.24), ease: "easeOut" }}
       className={className}
     >
       {children}

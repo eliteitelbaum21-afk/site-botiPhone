@@ -43,7 +43,7 @@ function loadAssets() {
  * @param lines the H1, already split into lines; the last line is drawn in gold
  * @param eyebrow small label above the title
  */
-export async function ogImage(lines: string[], eyebrow = "מרכזיית ענן חכמה לעסקים") {
+export async function ogImage(lines: string[], eyebrow = "הטלפון, הלקוחות והבוט. מערכת אחת.") {
   const { black, medium, logo } = await loadAssets();
   const longest = Math.max(...lines.map((l) => l.length));
   const fontSize = longest > 28 ? 60 : longest > 22 ? 70 : 82;

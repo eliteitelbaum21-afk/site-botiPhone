@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import HowItWorks from "@/components/home/HowItWorks";
-import {
-  ExamplesPreview,
-  InnovationSection,
-  MigrationBanner,
-  PbxBasics,
-  TwoPaths,
-} from "@/components/home/HomeSections";
-import BlogPreview from "@/components/home/BlogPreview";
+import { CampaignsTeaser, MigrationBanner, PbxBasics } from "@/components/home/HomeSections";
 import TrustBar from "@/components/home/TrustBar";
 import ClientLogos from "@/components/home/ClientLogos";
 import SystemOverview from "@/components/home/SystemOverview";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import DemoSection from "@/components/DemoSection";
 import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
 import { site } from "@/lib/site";
 
-const homeTitle = `מרכזייה לעסק בענן — הדור הבא של המרכזיות | ${site.name}`;
+const homeTitle = `מרכזייה לעסק, CRM ועובד AI — מערכת אחת | ${site.name}`;
 const homeDescription =
-  "מרכזייה לעסק בענן עם CRM ועובד AI במערכת אחת: תפריט קולי, שלוחות, נציגים והקלטות, כרטיס לקוח שמתמלא לבד מהשיחות, ובוט שעונה בעברית. בלי חומרה, עם המספר הקיים.";
+  "מרכזייה לעסק בענן עם CRM ועובד AI במערכת אחת: כרטיס לקוח קופץ בשיחה, כל שיחה מוקלטת ומתומללת לבד, ובוט שעונה בעברית. בלי חומרה, עם המספר הקיים.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -41,29 +35,14 @@ const homeFaq = [
       "כן. מניידים את המספר הקיים, גם ממרכזייה של בזק או מכל ספק אחר. עד שהניוד מסתיים המרכזייה הקיימת ממשיכה לעבוד, כך שאין השבתה.",
   },
   {
-    question: "אנחנו צריכים רק מרכזייה רגילה. חייבים AI?",
-    answer:
-      "ממש לא. אפשר לעבוד עם מרכזייה פשוטה: תפריט, שלוחות, נציגים, הקלטות ודוחות. היכולות החכמות, כמו בוט קולי וקמפיינים, נשארות כבויות עד שתחליטו להפעיל אותן.",
-  },
-  {
     question: "יש במערכת גם CRM?",
     answer:
       "כן, והוא חלק מהמרכזייה. כרטיס הלקוח קופץ בשיחה נכנסת, וכל שיחה נרשמת בו לבד עם הקלטה, תמלול וסיכום. לידים, משימות, יומן ודוחות נמצאים באותו מקום.",
   },
   {
-    question: "כמה זמן לוקחת ההקמה?",
+    question: "אנחנו צריכים רק מרכזייה רגילה. חייבים AI?",
     answer:
-      "ברוב המקרים ימים בודדים. אנחנו מקימים יחד איתכם את התפריט, השלוחות והנציגים, בודקים, ורק אז מעבירים את המספר.",
-  },
-  {
-    question: "מאיפה העובדים עונים לשיחות?",
-    answer:
-      "מטלפון שולחני, מטלפון בדפדפן, מהנייד או מהאפליקציה. העובד יכול לענות מהבית עם המספר של העסק.",
-  },
-  {
-    question: "אפשר לנסות את המערכת?",
-    answer:
-      "כן. הניסיון מתחיל בשיחה עם נציג: משאירים פרטים באתר, או מתקשרים, ועוברים יחד על מה שמתאים לעסק.",
+      "ממש לא. אפשר לעבוד עם מרכזייה פשוטה: תפריט, שלוחות, נציגים, הקלטות ודוחות. היכולות החכמות, כמו בוט קולי וקמפיינים, נשארות כבויות עד שתחליטו להפעיל אותן.",
   },
 ];
 
@@ -74,18 +53,16 @@ export default function HomePage() {
       <TrustBar />
       <ClientLogos />
       <SystemOverview />
+      <CampaignsTeaser />
+      <DemoSection page="/" id="demo" />
       <PbxBasics />
-      <TwoPaths />
       <MigrationBanner />
-      <InnovationSection />
-      <ExamplesPreview />
       <TestimonialsSection />
       <HowItWorks />
-      <BlogPreview />
-      <FaqSection items={homeFaq} title="שאלות נפוצות על מרכזייה לעסק" />
+      <FaqSection items={homeFaq} title="שאלות נפוצות" />
       <CtaSection
-        title="בואו נבנה לכם מרכזייה"
-        subtitle="השאירו פרטים או התקשרו. ניסיון מתחיל בשיחה עם נציג."
+        title="רוצים לראות את השיחה שלכם הופכת לכרטיס?"
+        subtitle="15 דקות. מתקשרים, הכרטיס קופץ, מנתקים, והכול כתוב."
       />
     </>
   );

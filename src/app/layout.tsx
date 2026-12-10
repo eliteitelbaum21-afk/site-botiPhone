@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#0a1a33" };
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | מרכזיית ענן חכמה לעסק`,
+    default: `${site.name} | מרכזייה לעסק, CRM ועובד AI`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     locale: "he_IL",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | מרכזיית ענן חכמה לעסק`,
+    title: `${site.name} | מרכזייה לעסק, CRM ועובד AI`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | מרכזיית ענן חכמה לעסק`,
+    title: `${site.name} | מרכזייה לעסק, CRM ועובד AI`,
     description: site.description,
   },
   robots: {
@@ -86,7 +86,7 @@ const organizationJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="he" dir="rtl" className={heebo.variable}>
-      <body className="min-h-screen bg-brand-dark text-white font-sans">
+      <body className="min-h-screen bg-brand-dark text-white font-sans pb-20 md:pb-0">
         <JsonLd data={organizationJsonLd} />
         <ContactModalProvider>
           <Navbar />

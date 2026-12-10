@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Headphones, PhoneCall, ShieldCheck, Undo2, Wrench, X } from "lucide-react";
+import { Check, PhoneCall, ShieldCheck, Undo2, Wrench, X } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import { MigrationVisual } from "@/components/ProductVisuals";
 import Reveal from "@/components/Reveal";
@@ -18,47 +18,25 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  {
-    icon: <PhoneCall className="w-6 h-6" />,
-    title: "שומרים על המספר",
-    description: "מניידים את המספר הקיים של העסק. הלקוחות ממשיכים להתקשר לאותו מספר כמו תמיד.",
-  },
-  {
-    icon: <Undo2 className="w-6 h-6" />,
-    title: "אותו מענה שהלקוחות מכירים",
-    description: "בונים מחדש את התפריט, השלוחות והפתיחים שהיו לכם, ומשפרים מה שצריך.",
-  },
-  {
-    icon: <ShieldCheck className="w-6 h-6" />,
-    title: "בלי השבתה",
-    description: "מקימים ובודקים את המרכזייה החדשה לפני המעבר. מעבירים את המספר רק כשהכל מוכן.",
-  },
-  {
-    icon: <Wrench className="w-6 h-6" />,
-    title: "בלי ארון ובלי טכנאי",
-    description: "אין קופסה במשרד שמתקלקלת. שינויים עושים מהדפדפן, ותמיכה מקבלים בטלפון.",
-  },
-  {
-    icon: <Headphones className="w-6 h-6" />,
-    title: "הטלפונים שכבר יש לכם",
-    description: "ברוב המקרים אפשר להמשיך עם טלפוני IP קיימים, או לענות מהנייד ומהמחשב.",
-  },
+  { icon: <PhoneCall className="w-6 h-6" />, title: "שומרים על המספר", description: "הלקוחות מתקשרים לאותו מספר כמו תמיד." },
+  { icon: <Undo2 className="w-6 h-6" />, title: "אותו מענה שהלקוחות מכירים", description: "אותו תפריט, שלוחות ופתיחים. ומשפרים." },
+  { icon: <ShieldCheck className="w-6 h-6" />, title: "בלי השבתה", description: "מקימים ובודקים במקביל, ורק אז מעבירים." },
+  { icon: <Wrench className="w-6 h-6" />, title: "בלי ארון ובלי טכנאי", description: "שינויים מהדפדפן, ותמיכה בטלפון." },
 ];
 
 const steps = [
-  { title: "שיחת היכרות", description: "עוברים יחד על מה יש היום: מספרים, שלוחות, תפריט ומי עונה איפה." },
-  { title: "מקימים במקביל", description: "בונים את המרכזייה בענן ובודקים אותה בשיחות אמיתיות, בלי לגעת במה שעובד." },
-  { title: "מניידים את המספר", description: "מגישים בקשת ניוד. ביום המעבר השיחות פשוט מתחילות להגיע לענן." },
-  { title: "ליווי אחרי המעבר", description: "מדריכים את הצוות ונשארים זמינים לשינויים ולשאלות." },
+  { title: "שיחת היכרות", description: "מספרים, שלוחות, תפריט ומי עונה איפה." },
+  { title: "מקימים במקביל", description: "בונים ובודקים, בלי לגעת במה שעובד." },
+  { title: "מניידים את המספר", description: "ביום המעבר השיחות מגיעות לענן." },
+  { title: "ליווי אחרי המעבר", description: "מדריכים את הצוות ונשארים זמינים." },
 ];
 
 const comparison = [
-  { feature: "התקנה", old: "טכנאי, ארון תקשורת וכבלים", cloud: "עולה לאוויר תוך ימים, בלי חומרה" },
-  { feature: "שינוי הודעה או שלוחה", old: "קריאה לטכנאי והמתנה", cloud: "לבד מהדפדפן, תוך דקה" },
-  { feature: "עבודה מהבית", old: "מוגבלת למשרד", cloud: "מהנייד, מהמחשב או מטלפון IP" },
-  { feature: "הקלטות ודוחות", old: "לרוב אין, או בתוספת", cloud: "הקלטה, תמלול ודוחות בממשק אחד" },
-  { feature: "תקלה בחומרה", old: "המרכזייה מושבתת עד תיקון", cloud: "אין חומרה במשרד שיכולה להתקלקל" },
-  { feature: "לגדול", old: "קווים וכרטיסים נוספים", cloud: "מוסיפים נציג או מספר בכמה לחיצות" },
+  { feature: "התקנה", old: "טכנאי, ארון וכבלים", cloud: "בלי חומרה במשרד" },
+  { feature: "שינוי הודעה", old: "קריאה לטכנאי", cloud: "לבד מהדפדפן" },
+  { feature: "עבודה מהבית", old: "רק מהמשרד", cloud: "נייד, מחשב או טלפון IP" },
+  { feature: "הקלטות ודוחות", old: "לרוב אין", cloud: "הקלטה, תמלול ודוחות" },
+  { feature: "תקלה בחומרה", old: "הטלפון מושבת", cloud: "אין קופסה שמתקלקלת" },
 ];
 
 const faq = [
@@ -95,24 +73,16 @@ export default function PbxMigrationPage() {
       href="/pbx-migration"
       name="מעבר ממרכזייה ישנה למרכזיה בענן"
       serviceType="PBX Migration / ניוד מרכזייה"
-      badge="מעבר מרכזייה · ניוד מספר"
+      badge="מעבר מרכזייה"
       title={
         <>
-          מרכזייה בזק או סנטריקס? <br className="hidden md:block" />
-          <span className="text-gradient">עוברים לענן ושומרים על אותו מספר</span>
+          מרכזייה בזק או סנטריקס? <span className="text-gradient">עוברים לענן ושומרים על אותו מספר</span>
         </>
       }
-      description="יש לכם מרכזייה במשרד, מרכזיה סנטריקס של בזק או מרכזייה של ספק אחר? מעבירים את הכל לענן: אותו מספר, אותן שלוחות ואותו תפריט. בלי השבתה, בלי ארון תקשורת ובלי טכנאי."
+      description="מקימים במקביל, מניידים את המספר, וזהו. בלי השבתה ובלי טכנאי."
+      seoDescription="מעבר ממרכזייה בזק או מרכזיה סנטריקס למרכזיה בענן: ניוד המספר הקיים, אותן שלוחות ואותו תפריט, בלי השבתה ובלי טכנאי."
+      points={["אותו מספר", "אותו תפריט ושלוחות", "בלי השבתה", "בלי ארון תקשורת"]}
       visual={<MigrationVisual />}
-      intro={{
-        title: "למה עסקים עוברים ממרכזייה פיזית לענן?",
-        body: (
-          <p>
-            מרכזייה פיזית עבדה טוב שנים, אבל כל שינוי בה דורש טכנאי, היא לא עובדת מהבית, ותקלה בקופסה משביתה את הטלפון של העסק.
-            מרכזיה בענן עושה את כל מה שהישנה עשתה, ומנוהלת מהדפדפן. בנוסף מקבלים הקלטות, דוחות ואפשרות להוסיף בוט קולי חכם בעתיד.
-          </p>
-        ),
-      }}
       featuresTitle="מעבר שקט, בלי הפתעות"
       features={features}
       stepsTitle="ככה עובר המעבר"
@@ -120,42 +90,42 @@ export default function PbxMigrationPage() {
       faqTitle="שאלות נפוצות על מעבר מרכזייה"
       faq={faq}
       ctaTitle="רוצים לבדוק מעבר?"
-      ctaSubtitle="ספרו לנו מה יש לכם היום. נציג יחזור לשיחה, בלי התחייבות."
+      ctaSubtitle="ספרו לנו מה יש לכם היום, ונבנה איתכם את המעבר."
     >
-      <section className="py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-pad bg-brand-deep">
+        <div className="container-site max-w-5xl">
           <Reveal>
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">מרכזייה ישנה מול מרכזיה בענן</h2>
+            <h2 className="text-[1.75rem] leading-[1.15] sm:text-4xl font-extrabold tracking-tight text-center mb-10">מרכזייה ישנה מול מרכזיה בענן</h2>
           </Reveal>
-          <Reveal>
-            <div className="overflow-x-auto rounded-2xl border border-white/10">
-              <table className="w-full text-right bg-brand-card">
-                <thead>
-                  <tr className="border-b border-white/10">
-                    <th className="p-4 md:p-5"><span className="sr-only">נושא</span></th>
-                    <th className="p-4 md:p-5 text-gray-400 font-bold">מרכזייה ישנה</th>
-                    <th className="p-4 md:p-5 font-bold"><span className="text-gradient">מרכזיה בענן BotiPhone</span></th>
-                  </tr>
-                </thead>
-                <tbody>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <div className="card-lux opacity-70 p-5 sm:p-7 h-full">
+                <h3 className="font-bold text-white/80 mb-4">מרכזייה ישנה</h3>
+                <ul className="space-y-3">
                   {comparison.map((row) => (
-                    <tr key={row.feature} className="border-b border-white/5 last:border-0">
-                      <td className="p-4 md:p-5 font-bold text-white">{row.feature}</td>
-                      <td className="p-4 md:p-5 text-gray-400">
-                        <span className="flex items-start gap-2"><X className="w-4 h-4 text-red-400 mt-1 shrink-0" />{row.old}</span>
-                      </td>
-                      <td className="p-4 md:p-5 text-gray-200">
-                        <span className="flex items-start gap-2"><Check className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />{row.cloud}</span>
-                      </td>
-                    </tr>
+                    <li key={row.feature} className="flex items-start gap-2.5 text-[15px]">
+                      <X className="w-4 h-4 text-red-400 mt-1 shrink-0" />
+                      <span><b className="text-white/80 font-semibold">{row.feature}:</b> <span className="text-white/60">{row.old}</span></span>
+                    </li>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-          <p className="text-xs text-gray-400 mt-4 text-center">
-            שמות הספקים מוזכרים לצורך תיאור המעבר בלבד. BotiPhone אינה קשורה אליהם.
-          </p>
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <div className="card-lux ring-1 ring-brand-primary/40 p-5 sm:p-7 h-full">
+                <h3 className="font-bold mb-4"><span className="text-gradient">מרכזיה בענן BotiPhone</span></h3>
+                <ul className="space-y-3">
+                  {comparison.map((row) => (
+                    <li key={row.feature} className="flex items-start gap-2.5 text-[15px]">
+                      <Check className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
+                      <span><b className="text-white font-semibold">{row.feature}:</b> <span className="text-white/75">{row.cloud}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+          <p className="text-xs text-white/50 mt-5 text-center">שמות הספקים מוזכרים לצורך תיאור המעבר בלבד. BotiPhone אינה קשורה אליהם.</p>
         </div>
       </section>
     </ProductPage>

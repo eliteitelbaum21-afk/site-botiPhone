@@ -57,6 +57,153 @@ body {
   background-image: linear-gradient(to left, #c99a3e, #f1dda6);
 }
 
+/* Content cards on dark sections (replaces glass-panel on content) */
+@utility card-lux {
+  position: relative;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+}
+
+/* Cards on ivory sections */
+@utility card-ivory {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(10, 26, 51, 0.08);
+  box-shadow:
+    0 1px 2px rgba(10, 26, 51, 0.06),
+    0 18px 40px -24px rgba(10, 26, 51, 0.25);
+}
+
+/* Thin gold divider between two dark sections */
+@utility hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 154, 62, 0.45), transparent);
+}
+
+/* Section rhythm */
+@utility section-pad {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  @media (width >= 40rem) {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Gold primary button */
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-brand-navy);
+  background-image: linear-gradient(to bottom, #dcb664, var(--color-brand-primary));
+  box-shadow:
+    0 10px 30px -10px rgba(201, 154, 62, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: filter 0.15s, transform 0.15s;
+  white-space: nowrap;
+  &:hover {
+    filter: brightness(1.1);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  @media (width >= 40rem) {
+    height: 3.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* Outline secondary button (on dark) */
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s, background-color 0.15s;
+  white-space: nowrap;
+  &:hover {
+    border-color: rgba(226, 194, 125, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  @media (width >= 40rem) {
+    height: 3.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/* Dark button for ivory sections */
+@utility btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--color-brand-dark);
+  transition: background-color 0.15s;
+  white-space: nowrap;
+  &:hover {
+    background: var(--color-brand-navy);
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-brand-accent);
+  &::before {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 1.5rem;
+    background: rgba(201, 154, 62, 0.6);
+  }
+  @media (width >= 40rem) {
+    font-size: 0.875rem;
+  }
+}
+
 @utility bg-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -170,7 +317,72 @@ body {
   animation: hero-signal 4.5s linear infinite;
 }
 
+/* Small looping glyphs (home tiles, campaign cards). Transform/opacity only. */
+@keyframes mini-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mini-pulse {
+  animation: mini-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes mini-fill {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  45%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.mini-fill {
+  transform-origin: right;
+  animation: mini-fill 4.8s ease-in-out infinite;
+}
+
+@keyframes mini-fly {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(1);
+    opacity: 0;
+  }
+}
+
+.mini-fly {
+  animation: mini-fly 3.2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mini-pulse,
+  .mini-fill,
+  .mini-fly {
+    animation: none;
+  }
+
+  .mini-fill {
+    transform: scaleX(1);
+  }
+
   .hero-signal-pulse {
     display: none;
   }

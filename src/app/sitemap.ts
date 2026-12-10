@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/pbx-migration"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/examples"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/crm"), changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/api-integrations"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/voice-bot"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/campaigns"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.7 },

@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LogIn, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, LogIn, Menu, Phone, X } from "lucide-react";
 import { useContactModal } from "./ContactModalProvider";
 import { site } from "@/lib/site";
-import { pbxProducts, smartProducts, products } from "@/lib/products";
+import { productGroups, productsIn, products } from "@/lib/products";
 
 const navLinks = [
-  { href: "/examples", label: "דוגמאות" },
+  { href: "/crm", label: "CRM" },
+  { href: "/campaigns", label: "קמפיינים" },
   { href: "/blog", label: "מרכז ידע" },
 ];
 
@@ -19,7 +20,7 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const { openModal } = useContactModal();
   const pathname = usePathname();
-  const productActive = products.some((p) => p.href === pathname);
+  const productActive = products.some((p) => p.href === pathname && !navLinks.some((l) => l.href === p.href));
 
   useEffect(() => {
     setIsOpen(false);
@@ -60,7 +61,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-8">
             <div className="relative" ref={menuRef}>
               <button
                 type="button"
@@ -69,31 +70,30 @@ export default function Navbar() {
                 aria-haspopup="true"
                 className={`flex items-center gap-1 ${linkClass(productActive || menuOpen)}`}
               >
-                מוצרים
+                המערכת
                 <ChevronDown className={`w-4 h-4 transition-transform ${menuOpen ? "rotate-180" : ""}`} />
               </button>
 
               {menuOpen && (
-                <div className="absolute top-full right-1/2 translate-x-1/2 mt-5 w-[640px] rounded-2xl border border-white/10 bg-brand-deep/95 backdrop-blur-xl shadow-2xl shadow-black/50 p-5 grid grid-cols-2 gap-5">
-                  <div>
-                    <div className="text-xs font-semibold text-gray-400 px-3 mb-2">המרכזייה</div>
-                    {pbxProducts.map((p) => (
-                      <Link key={p.href} href={p.href} className="block rounded-xl px-3 py-2.5 hover:bg-white/5 transition-colors">
-                        <div className={`font-semibold ${pathname === p.href ? "text-brand-accent" : "text-white"}`}>{p.label}</div>
-                        <div className="text-xs text-gray-400">{p.short}</div>
-                      </Link>
+                <div className="absolute top-full right-1/2 translate-x-1/2 mt-5 w-[760px] rounded-2xl border border-white/10 bg-brand-deep/95 backdrop-blur-xl shadow-2xl shadow-black/50 p-5">
+                  <div className="grid grid-cols-[1fr_1.35fr_1fr] gap-4">
+                    {productGroups.map((g) => (
+                      <div key={g.id}>
+                        <div className="text-xs font-semibold tracking-[0.14em] text-brand-accent px-3 mb-2">{g.label}</div>
+                        {productsIn(g.id).map((p) => (
+                          <Link key={p.href} href={p.href} className="block rounded-xl px-3 py-2 hover:bg-white/5 transition-colors">
+                            <div className={`font-semibold ${pathname === p.href ? "text-brand-accent" : "text-white"}`}>{p.label}</div>
+                            <div className="text-xs text-white/55">{p.short}</div>
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
-                  <div className="rounded-xl bg-white/[0.03] border border-white/5 p-2">
-                    <div className="text-xs font-semibold text-brand-accent px-3 mb-2 mt-1 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5" /> מרכזייה חכמה
-                    </div>
-                    {smartProducts.map((p) => (
-                      <Link key={p.href} href={p.href} className="block rounded-xl px-3 py-2.5 hover:bg-white/5 transition-colors">
-                        <div className={`font-semibold ${pathname === p.href ? "text-brand-accent" : "text-white"}`}>{p.label}</div>
-                        <div className="text-xs text-gray-400">{p.short}</div>
-                      </Link>
-                    ))}
+                  <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between px-3 text-sm">
+                    <span className="font-bold text-white">הטלפון, הלקוחות והבוט. מערכת אחת.</span>
+                    <Link href="/examples" className="inline-flex items-center gap-1 text-brand-accent hover:text-white transition-colors">
+                      לפי סוג עסק <ArrowLeft className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
               )}
@@ -112,10 +112,10 @@ export default function Navbar() {
               כניסה למערכת
             </a>
             <button
-              onClick={() => openModal({ intent: "contact", source: "navbar" })}
-              className="bg-brand-primary text-brand-navy px-6 py-2.5 rounded-full font-bold hover:bg-brand-accent transition-colors"
+              onClick={() => openModal({ intent: "demo", source: "navbar", title: "קבעו הדגמה", subtitle: "15 דקות. השאירו פרטים ונתאם מועד." })}
+              className="btn-gold !h-11 !text-base !px-6"
             >
-              דברו איתנו
+              קבעו הדגמה
             </button>
           </div>
 
@@ -147,20 +147,31 @@ export default function Navbar() {
           </div>
 
           <nav className="flex-1 overflow-y-auto px-5 py-4">
-            <div className="text-xs font-semibold text-gray-400 mb-1 mt-2">המרכזייה</div>
-            {pbxProducts.map((p) => (
-              <MobileLink key={p.href} href={p.href} active={pathname === p.href} label={p.label} />
-            ))}
-            <div className="text-xs font-semibold text-brand-accent mb-1 mt-5 flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" /> מרכזייה חכמה
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              {[
+                { href: "/crm", label: "CRM" },
+                { href: "/campaigns", label: "קמפיינים" },
+              ].map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`h-14 rounded-2xl card-lux flex items-center justify-center text-lg font-bold ${pathname === l.href ? "text-brand-accent" : "text-white"}`}
+                >
+                  {l.label}
+                </Link>
+              ))}
             </div>
-            {smartProducts.map((p) => (
-              <MobileLink key={p.href} href={p.href} active={pathname === p.href} label={p.label} />
+            {productGroups.map((g) => (
+              <div key={g.id}>
+                <div className="text-xs font-semibold tracking-[0.14em] text-brand-accent mb-1 mt-4 px-3">{g.label}</div>
+                {productsIn(g.id).map((p) => (
+                  <MobileLink key={p.href} href={p.href} active={pathname === p.href} label={p.label} />
+                ))}
+              </div>
             ))}
             <div className="h-px bg-white/10 my-4" />
-            {navLinks.map((l) => (
-              <MobileLink key={l.href} href={l.href} active={pathname === l.href} label={l.label} />
-            ))}
+            <MobileLink href="/examples" active={pathname === "/examples"} label="לפי סוג עסק" />
+            <MobileLink href="/blog" active={pathname.startsWith("/blog")} label="מרכז ידע" />
             <a href={site.appUrl} className="flex items-center gap-3 py-3.5 px-3 text-lg font-semibold text-gray-300">
               <LogIn size={20} />
               כניסה למערכת
@@ -177,11 +188,11 @@ export default function Navbar() {
             <button
               onClick={() => {
                 setIsOpen(false);
-                openModal({ intent: "contact", source: "navbar-mobile" });
+                openModal({ intent: "demo", source: "navbar-mobile", title: "קבעו הדגמה", subtitle: "15 דקות. השאירו פרטים ונתאם מועד." });
               }}
-              className="py-4 rounded-2xl bg-brand-primary text-brand-navy font-bold text-lg"
+              className="py-4 rounded-2xl bg-gradient-to-b from-[#dcb664] to-brand-primary text-brand-navy font-bold text-lg"
             >
-              דברו איתנו
+              קבעו הדגמה
             </button>
           </div>
         </div>
@@ -194,7 +205,7 @@ function MobileLink({ href, label, active }: { href: string; label: string; acti
   return (
     <Link
       href={href}
-      className={`block py-3.5 px-3 rounded-xl text-lg font-semibold ${active ? "bg-brand-primary/15 text-white" : "text-gray-200"}`}
+      className={`block py-2.5 px-3 rounded-xl text-[17px] font-semibold ${active ? "bg-brand-primary/15 text-white" : "text-gray-200"}`}
     >
       {label}
     </Link>
