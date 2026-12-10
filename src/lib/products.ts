@@ -19,9 +19,9 @@ export const products: ProductLink[] = [
   { href: "/call-center", label: "נציגים ותור המתנה", short: "חיוג לנציגים, תור, סטטוס ודוחות", group: "pbx" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "pbx" },
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן ושומרים על המספר", group: "pbx" },
-  { href: "/voice-bot", label: "בוט קולי AI", short: "נציג דיגיטלי שעונה בעברית", group: "smart" },
-  { href: "/campaigns", label: "קמפיין שיחות אוטומטי", short: "חיוג יוצא עם סינון לידים", group: "smart" },
-  { href: "/crm", label: "CRM מובנה", short: "CRM שממלא את עצמו מהשיחות", group: "smart" },
+  { href: "/crm", label: "CRM ולידים", short: "CRM שממלא את עצמו מהשיחות", group: "smart" },
+  { href: "/voice-bot", label: "סוכן AI טלפוני", short: "עונה בעברית, קובע פגישות ומעביר לנציג", group: "smart" },
+  { href: "/campaigns", label: "קמפיין שיחות אוטומטי", short: "חיוג לאלפי מספרים עם בוט שמסנן", group: "smart" },
   { href: "/api-integrations", label: "API ואינטגרציות", short: "חיבור המרכזייה למערכות שלכם", group: "smart" },
 ];
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Activity, BarChart3, Clock4, Headphones, Smartphone, UsersRound } from "lucide-react";
+import { Activity, Award, BarChart3, Clock4, Headphones, Smartphone, UsersRound } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import { CallCenterVisual } from "@/components/ProductVisuals";
 import { absoluteUrl } from "@/lib/site";
@@ -46,6 +46,11 @@ const features = [
     icon: <Headphones className="w-6 h-6" />,
     title: "הקלטה וסיכום לכל שיחה",
     description: "מפעילים הקלטה לנציג, ומקבלים הקלטה, תמלול וסיכום AI בהיסטוריית השיחות.",
+  },
+  {
+    icon: <Award className="w-6 h-6" />,
+    title: "דירוג נציגים לפי מה שחשוב לכם",
+    description: "ה-AI בודק שיחות לפי קריטריונים שהמנהל קובע, נותן ציון ונקודות לשיפור לכל נציג, ומשווה גם בין הבוט לנציג.",
   },
 ];
 

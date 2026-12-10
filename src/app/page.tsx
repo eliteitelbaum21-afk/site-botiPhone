@@ -11,6 +11,7 @@ import {
 import BlogPreview from "@/components/home/BlogPreview";
 import TrustBar from "@/components/home/TrustBar";
 import ClientLogos from "@/components/home/ClientLogos";
+import SystemOverview from "@/components/home/SystemOverview";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
@@ -18,7 +19,7 @@ import { site } from "@/lib/site";
 
 const homeTitle = `מרכזייה לעסק בענן — הדור הבא של המרכזיות | ${site.name}`;
 const homeDescription =
-  "מרכזייה לעסק בענן: מרכזייה טלפונית עם תפריט קולי, שלוחות, נציגים והקלטות, ונציג דיגיטלי שעונה בעברית. מרכזיה לעסק בלי חומרה, עם המספר הקיים. מרכזיית טלפון שעולה לאוויר תוך ימים.";
+  "מרכזייה לעסק בענן עם CRM ועובד AI במערכת אחת: תפריט קולי, שלוחות, נציגים והקלטות, כרטיס לקוח שמתמלא לבד מהשיחות, ובוט שעונה בעברית. בלי חומרה, עם המספר הקיים.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -45,6 +46,11 @@ const homeFaq = [
       "ממש לא. אפשר לעבוד עם מרכזייה פשוטה: תפריט, שלוחות, נציגים, הקלטות ודוחות. היכולות החכמות, כמו בוט קולי וקמפיינים, נשארות כבויות עד שתחליטו להפעיל אותן.",
   },
   {
+    question: "יש במערכת גם CRM?",
+    answer:
+      "כן, והוא חלק מהמרכזייה. כרטיס הלקוח קופץ בשיחה נכנסת, וכל שיחה נרשמת בו לבד עם הקלטה, תמלול וסיכום. לידים, משימות, יומן ודוחות נמצאים באותו מקום.",
+  },
+  {
     question: "כמה זמן לוקחת ההקמה?",
     answer:
       "ברוב המקרים ימים בודדים. אנחנו מקימים יחד איתכם את התפריט, השלוחות והנציגים, בודקים, ורק אז מעבירים את המספר.",
@@ -67,6 +73,7 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
       <ClientLogos />
+      <SystemOverview />
       <PbxBasics />
       <TwoPaths />
       <MigrationBanner />

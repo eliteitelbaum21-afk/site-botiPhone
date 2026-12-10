@@ -44,21 +44,22 @@ export default function CallToCardDemo() {
   const fieldsOn = phase >= 5;
   const nextOn = phase >= 6;
   const cardOn = phase >= 1 && phase <= PHASES - 1;
+  const ringing = !cardOn;
 
   return (
     <div className="relative w-full max-w-md mx-auto text-right" dir="rtl" aria-label="הדגמה: שיחה נכנסת הופכת לכרטיס לקוח מלא">
       {/* Incoming call bar */}
       <div className="flex items-center gap-3 rounded-2xl bg-brand-deep/80 border border-white/10 px-4 py-3 mb-3">
         <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary/20">
-          {phase === 0 && <span className="absolute inset-0 rounded-full border-2 border-brand-primary hero-ring" />}
+          {ringing && <span className="absolute inset-0 rounded-full border-2 border-brand-primary hero-ring" />}
           <PhoneIncoming className="h-5 w-5 text-brand-accent" />
         </span>
         <div className="flex-1">
-          <div className="text-sm font-bold text-white">{phase === 0 ? "שיחה נכנסת…" : `בשיחה · 00:${String(phase * 7).padStart(2, "0")}`}</div>
+          <div className="text-sm font-bold text-white">{ringing ? "שיחה נכנסת…" : `בשיחה · 00:${String(phase * 7).padStart(2, "0")}`}</div>
           <div className="text-xs text-gray-400">משה כהן · 050-000-0101</div>
         </div>
-        <span className={`text-[11px] px-2 py-1 rounded-full ${phase === 0 ? "bg-brand-primary text-brand-navy" : "bg-white/10 text-gray-300"}`}>
-          {phase === 0 ? "מצלצל" : "מחובר"}
+        <span className={`text-[11px] px-2 py-1 rounded-full ${ringing ? "bg-brand-primary text-brand-navy" : "bg-white/10 text-gray-300"}`}>
+          {ringing ? "מצלצל" : "מחובר"}
         </span>
       </div>
 

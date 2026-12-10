@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `אוטומציה וחיבור למערכות | ${site.name}`,
+  title: "API ואינטגרציות — חיבור המרכזייה וה-CRM למערכות שלכם",
   description:
     "הפכו את המרכזייה לממשק קולי. המערכת שולפת נתונים, בודקת סטטוס הזמנות ומעדכנת פרטים במערכות החיצוניות שלכם תוך כדי השיחה.",
   alternates: { canonical: "/api-integrations" },
