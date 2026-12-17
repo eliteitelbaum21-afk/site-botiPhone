@@ -7,7 +7,7 @@ export const site = {
     "בוטיפון היא המרכזייה וה-CRM של העסק במערכת אחת, עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.",
   phone: "03-9306454",
   phoneIntl: "+97239306454",
-  whatsapp: "972527686857",
+  whatsapp: "97239306454",
   email: "eli@botiphone.com",
   address: "תל אביב, ישראל",
   appUrl: "https://pbx.botiphone.com/",
