@@ -34,7 +34,7 @@ export default function DemoSection({ page, id, className = "", title, subtitle,
     encodingFormat: "audio/mpeg",
     duration: `PT${d.duration.split(":")[0]}M${d.duration.split(":")[1]}S`,
     inLanguage: "he",
-    transcript: d.lines.map((l) => `${l.who === "caller" ? "מתקשר" : l.who === "bot" ? "בוט" : "נציג"}: ${l.text}`).join("\n"),
+    transcript: d.lines.map((l) => `${l.who === "caller" ? "מתקשר" : l.who === "bot" ? (d.botLabel ?? "בוט") : "נציג"}: ${l.text}`).join("\n"),
   }));
 
   return (
