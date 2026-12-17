@@ -1,7 +1,7 @@
 export const site = {
   name: "BotiPhone",
   legalName: "BotiPhone Management",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.botiphone.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://botiphone.com",
   tagline: "הטלפון, הלקוחות והבוט. מערכת אחת.",
   description:
     "בוטיפון היא המרכזייה וה-CRM של העסק במערכת אחת, עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.",
