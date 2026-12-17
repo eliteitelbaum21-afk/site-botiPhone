@@ -71,6 +71,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: site.name,
   legalName: site.legalName,
+  alternateName: ["בוטיפון", "botiPhone"],
   url: site.url,
   logo: `${site.url}/brand/botiphone-app-icon-512.png`,
   email: site.email,
