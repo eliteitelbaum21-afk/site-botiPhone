@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: post.description,
       url: absoluteUrl(`/blog/${post.slug}`),
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
     },
   };
 }
@@ -71,6 +72,39 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
           ))}
         </ol>
       );
+    case "table":
+      return (
+        <div className="article-table">
+          <table>
+            <thead>
+              <tr>
+                {block.head.map((cell, i) => (
+                  <th key={i} scope="col">
+                    <RichText text={cell} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, c) =>
+                    c === 0 ? (
+                      <th key={c} scope="row">
+                        <RichText text={cell} />
+                      </th>
+                    ) : (
+                      <td key={c}>
+                        <RichText text={cell} />
+                      </td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     default:
       return (
         <p>
@@ -94,7 +128,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "he",
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
@@ -146,6 +180,18 @@ export default async function BlogPostPage({ params }: PageProps) {
                   year: "numeric",
                 })}
               </time>
+              {post.updated && (
+                <span className="text-sm text-gray-400">
+                  עודכן{" "}
+                  <time dateTime={post.updated}>
+                    {new Date(post.updated).toLocaleDateString("he-IL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                </span>
+              )}
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-6">
