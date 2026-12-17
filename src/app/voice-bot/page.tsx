@@ -188,10 +188,10 @@ export default function VoiceBotPage() {
       badge="סוכן AI טלפוני"
       title={
         <>
-          בוט טלפוני AI <span className="text-gradient">שעונה בעברית</span>
+          בוט טלפוני AI <span className="text-gradient">שעובד בשבילך</span>
         </>
       }
-      description="עונה לטלפון של העסק, מבין דיבור חופשי, קובע תורים ביומן, פותח לידים ומעביר לנציג עם סיכום."
+      description="עונה ללקוחות, קובע פגישות ושומר כל ליד. גם כשאתה לא זמין."
       seoDescription={DESCRIPTION}
       points={["מבין עברית חופשית", "קובע תורים ביומן", "פותח ליד ב-CRM", "גם בקול אנושי מוקלט"]}
       visual={<VoiceBotCharacter />}
