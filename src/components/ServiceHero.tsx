@@ -21,6 +21,8 @@ interface ServiceHeroProps {
   /** extra action next to the CTAs (e.g. "▶ תשמעו את הבוט") */
   extraAction?: ReactNode;
   source?: string;
+  /** small breadcrumb trail above the eyebrow */
+  breadcrumb?: ReactNode;
 }
 
 export default function ServiceHero({
@@ -32,6 +34,7 @@ export default function ServiceHero({
   bareVisual = false,
   extraAction,
   source = "service-hero",
+  breadcrumb,
 }: ServiceHeroProps) {
   return (
     <section className="relative overflow-hidden pt-24 pb-14 lg:pt-36 lg:pb-24">
@@ -40,6 +43,7 @@ export default function ServiceHero({
       <div className="container-site relative z-10">
         <div className={visual ? "grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center" : "max-w-3xl mx-auto text-center"}>
           <div className="min-w-0">
+            {breadcrumb}
             <Reveal>
               <p className="eyebrow mb-5">{badge}</p>
             </Reveal>
