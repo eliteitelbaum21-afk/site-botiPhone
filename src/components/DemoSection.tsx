@@ -17,7 +17,7 @@ interface DemoSectionProps {
 }
 
 /** Recorded calls with the bot; renders nothing until recordings exist. */
-export default function DemoSection({ page, id, className = "", title, subtitle, variant = "tabs" }: DemoSectionProps) {
+export default function DemoSection({ page, id, className = "", title, subtitle, variant = "featured" }: DemoSectionProps) {
   const list = demosFor(page);
   if (list.length === 0) return null;
 
