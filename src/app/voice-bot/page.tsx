@@ -18,7 +18,7 @@ import {
   Workflow,
   Wrench,
 } from "lucide-react";
-import VoiceBotFilm from "@/components/scenes/VoiceBotFilm";
+import VoiceBotCharacter from "@/components/scenes/VoiceBotCharacter";
 import ProductPage from "@/components/ProductPage";
 import DemoSection from "@/components/DemoSection";
 import Reveal from "@/components/Reveal";
@@ -194,7 +194,7 @@ export default function VoiceBotPage() {
       description="עונה לטלפון של העסק, מבין דיבור חופשי, קובע תורים ביומן, פותח לידים ומעביר לנציג עם סיכום."
       seoDescription={DESCRIPTION}
       points={["מבין עברית חופשית", "קובע תורים ביומן", "פותח ליד ב-CRM", "גם בקול אנושי מוקלט"]}
-      visual={<VoiceBotFilm />}
+      visual={<VoiceBotCharacter />}
       bareVisual
       afterHero={
         <>
