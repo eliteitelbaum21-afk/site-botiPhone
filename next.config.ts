@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/ai-agents", destination: "/voice-bot", permanent: false },
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/api-integrations", destination: "/cloud-pbx#api", permanent: true },
+      // the IVR-vs-bot article lives on the older URL (cannibalization fix); keep the planned slug working
+      { source: "/blog/ivr-vs-voice-bot", destination: "/blog/phone-bot-for-business", permanent: true },
     ];
   },
 };

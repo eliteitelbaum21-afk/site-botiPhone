@@ -269,6 +269,59 @@ body {
   text-underline-offset: 3px;
 }
 
+.article-body .article-table {
+  margin-bottom: 1.75rem;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.65rem 0.8rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.article-body thead th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.article-body tbody th {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.article-body td {
+  color: #d1d5db;
+}
+
+.article-body tbody tr:last-child th,
+.article-body tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .article-body table {
+    font-size: 0.875rem;
+  }
+  .article-body th,
+  .article-body td {
+    padding: 0.55rem 0.6rem;
+  }
+}
+
 .article-body a:hover {
   color: #f1dda6;
 }
