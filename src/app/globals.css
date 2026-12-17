@@ -445,3 +445,18 @@ body {
     animation: none;
   }
 }
+
+/* Demo-call players: live waveform + ringing halo */
+@keyframes demo-wave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+@keyframes demo-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-anim { animation: none !important; }
+}
+.demo-scroll { scrollbar-width: none; }
+.demo-scroll::-webkit-scrollbar { display: none; }

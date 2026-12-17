@@ -25,32 +25,13 @@ export interface BotDemo {
   lines: DemoLine[];
   /** what happened in the system after the call, shown under the transcript */
   outcome?: string;
+  /** the outcome as short result chips; `at` = second in the call when it happens */
+  outcomeSteps?: { label: string; at: number }[];
   /** e.g. ["/", "/voice-bot"] */
   pages: string[];
 }
 
 export const demos: BotDemo[] = [
-  {
-    id: "clinic-appointment",
-    title: "מרפאת שיניים: קביעת תור",
-    business: "מרפאה",
-    audio: "/audio/demos/clinic-appointment.mp3",
-    duration: "0:44",
-    pages: ["/voice-bot", "/voice-bot/clinic"],
-    outcome: "התור נכנס ליומן של ד\"ר לוי, וכרטיס המטופל עודכן עם סיבת הפנייה.",
-    lines: [
-      { who: "bot", at: 0, text: "מרפאת השיניים של ד\"ר לוי, שלום. במה אפשר לעזור?" },
-      { who: "caller", at: 4, text: "היי, יש לי כאב בשן כבר יומיים, אני רוצה לבוא לבדיקה." },
-      { who: "bot", at: 9, text: "מצטער לשמוע. אני יכול לקבוע לך תור לבדיקה. מה השם המלא שלך?" },
-      { who: "caller", at: 15, text: "יוסי כהן." },
-      { who: "bot", at: 17, text: "תודה יוסי. יש מחר ב-10:30 או ביום רביעי ב-16:00. מה נוח לך?" },
-      { who: "caller", at: 24, text: "מחר עדיף, אבל אפשר יותר מאוחר?" },
-      { who: "bot", at: 28, text: "מחר יש גם 13:15." },
-      { who: "caller", at: 31, text: "מעולה, 13:15." },
-      { who: "bot", at: 34, text: "קבעתי לך תור למחר ב-13:15 אצל ד\"ר לוי. משהו נוסף?" },
-      { who: "caller", at: 40, text: "לא, תודה." },
-    ],
-  },
   {
     id: "realestate-viewing",
     title: "משרד תיווך: פנייה על מודעה וצפייה בדירה",
@@ -59,6 +40,11 @@ export const demos: BotDemo[] = [
     duration: "0:56",
     pages: ["/voice-bot", "/voice-bot/real-estate", "/"],
     outcome: "נפתח ליד ב-CRM עם תקציב, מטרה והנכס שעליו התקשר, והצפייה נקבעה ביומן של המתווכת.",
+    outcomeSteps: [
+      { label: "ליד נפתח ב-CRM", at: 19 },
+      { label: "צפייה נקבעה ביומן", at: 41 },
+      { label: "סיכום נשלח למתווכת", at: 46 },
+    ],
     lines: [
       { who: "bot", at: 0, text: "שלום, הגעת למשרד התיווך של רונית. רונית לא זמינה כרגע, אני העוזר הדיגיטלי שלה. על איזה נכס מדובר?" },
       { who: "caller", at: 7, text: "ראיתי מודעה על דירת ארבעה חדרים ברחוב הרצל, היא עוד רלוונטית?" },
@@ -79,6 +65,11 @@ export const demos: BotDemo[] = [
     duration: "0:48",
     pages: ["/voice-bot", "/voice-bot/law-firm"],
     outcome: "עורך הדין קיבל את השיחה עם סיכום: פוטרה לפני שבוע, ותק 6 שנים, יש מכתב פיטורין. נפתח ליד ב-CRM.",
+    outcomeSteps: [
+      { label: "הפנייה סוננה", at: 21 },
+      { label: "הועברה לעו\"ד עם סיכום", at: 34 },
+      { label: "ליד נפתח ב-CRM", at: 40 },
+    ],
     lines: [
       { who: "bot", at: 0, text: "משרד עורכי הדין כץ ושות', שלום. במה מדובר?" },
       { who: "caller", at: 4, text: "פוטרתי לפני שבוע ואני לא בטוחה שקיבלתי את כל הזכויות." },
@@ -91,12 +82,38 @@ export const demos: BotDemo[] = [
     ],
   },
   {
+    id: "clinic-appointment",
+    title: "מרפאת שיניים: קביעת תור",
+    business: "מרפאה",
+    audio: "/audio/demos/clinic-appointment.mp3",
+    duration: "0:44",
+    pages: ["/voice-bot", "/voice-bot/clinic"],
+    outcome: "התור נכנס ליומן של ד\"ר לוי, וכרטיס המטופל עודכן עם סיבת הפנייה.",
+    outcomeSteps: [
+      { label: "סיבת הפנייה נרשמה", at: 9 },
+      { label: "תור נקבע ביומן", at: 34 },
+      { label: "כרטיס המטופל עודכן", at: 40 },
+    ],
+    lines: [
+      { who: "bot", at: 0, text: "מרפאת השיניים של ד\"ר לוי, שלום. במה אפשר לעזור?" },
+      { who: "caller", at: 4, text: "היי, יש לי כאב בשן כבר יומיים, אני רוצה לבוא לבדיקה." },
+      { who: "bot", at: 9, text: "מצטער לשמוע. אני יכול לקבוע לך תור לבדיקה. מה השם המלא שלך?" },
+      { who: "caller", at: 15, text: "יוסי כהן." },
+      { who: "bot", at: 17, text: "תודה יוסי. יש מחר ב-10:30 או ביום רביעי ב-16:00. מה נוח לך?" },
+      { who: "caller", at: 24, text: "מחר עדיף, אבל אפשר יותר מאוחר?" },
+      { who: "bot", at: 28, text: "מחר יש גם 13:15." },
+      { who: "caller", at: 31, text: "מעולה, 13:15." },
+      { who: "bot", at: 34, text: "קבעתי לך תור למחר ב-13:15 אצל ד\"ר לוי. משהו נוסף?" },
+      { who: "caller", at: 40, text: "לא, תודה." },
+    ],
+  },
+  {
     id: "after-hours-service",
     title: "בעל מקצוע בשטח: מענה כשאין מי שיענה",
     business: "עסק שירות",
     audio: "/audio/demos/after-hours-service.mp3",
     duration: "0:34",
-    pages: ["/voice-bot"],
+    pages: [],
     outcome: "נפתח ליד עם תיאור התקלה והעיר, ונוצרה משימת חזרה לטכנאי הראשון שמתפנה.",
     lines: [
       { who: "bot", at: 0, text: "שלום, הגעתם ל\"אינסטלציה מהירה\". כל הטכנאים בשטח כרגע. ספר לי מה קרה ונדאג שיחזרו אליך." },
@@ -114,7 +131,7 @@ export const demos: BotDemo[] = [
     business: "קול אנושי בלבד",
     audio: "/audio/demos/recorded-voice.mp3",
     duration: "0:38",
-    pages: ["/voice-bot"],
+    pages: [],
     outcome: "ה-AI זיהה את הכוונה (שעות פתיחה, הזמנה) ובחר איזו הקלטה להשמיע. המתקשר לא שמע אף מילה בקול מלאכותי, והנציג קיבל סיכום.",
     lines: [
       { who: "bot", at: 0, text: "שלום וברכה, הגעתם ל\"ספרי הדר\". במה אפשר לעזור?" },
@@ -131,7 +148,7 @@ export const demos: BotDemo[] = [
     business: "שיחה יוצאת",
     audio: "/audio/demos/outbound-scheduling.mp3",
     duration: "0:46",
-    pages: ["/voice-bot", "/campaigns"],
+    pages: ["/campaigns"],
     outcome: "הפגישה נכנסה ליומן של איש המכירות, והליד עבר לסטטוס \"פגישה נקבעה\".",
     lines: [
       { who: "bot", at: 0, text: "שלום, מדבר העוזר הדיגיטלי של \"פרויקט נווה גן\". השארת אצלנו פרטים על הדירות בפרויקט. זה זמן טוב לדקה?" },
