@@ -4,6 +4,7 @@ import DemoPlayer, { DemoTabs } from "./DemoPlayer";
 import { demosFor } from "@/lib/demos";
 import { absoluteUrl, site } from "@/lib/site";
 import JsonLd from "./JsonLd";
+import DemoVariantB from "./demo/DemoVariantB";
 
 interface DemoSectionProps {
   page: string;
@@ -11,10 +12,12 @@ interface DemoSectionProps {
   className?: string;
   title?: string;
   subtitle?: string;
+  /** "featured": one large player with a business switcher and a system timeline */
+  variant?: "tabs" | "featured";
 }
 
 /** Recorded calls with the bot; renders nothing until recordings exist. */
-export default function DemoSection({ page, id, className = "", title, subtitle }: DemoSectionProps) {
+export default function DemoSection({ page, id, className = "", title, subtitle, variant = "tabs" }: DemoSectionProps) {
   const list = demosFor(page);
   if (list.length === 0) return null;
 
@@ -36,7 +39,7 @@ export default function DemoSection({ page, id, className = "", title, subtitle 
       {audioJsonLd.map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={`${variant === "featured" ? "max-w-6xl" : "max-w-3xl"} mx-auto px-4 sm:px-6 lg:px-8`}>
         <Reveal>
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 text-brand-accent font-semibold mb-3">
@@ -52,7 +55,13 @@ export default function DemoSection({ page, id, className = "", title, subtitle 
         </Reveal>
 
         <Reveal delay={0.1}>
-          {list.length > 1 ? <DemoTabs demos={list} /> : <DemoPlayer demo={list[0]} />}
+          {variant === "featured" ? (
+            <DemoVariantB demos={list} />
+          ) : list.length > 1 ? (
+            <DemoTabs demos={list} />
+          ) : (
+            <DemoPlayer demo={list[0]} />
+          )}
         </Reveal>
 
         {site.demoPhone && (

@@ -217,6 +217,7 @@ export default function VoiceBotPage() {
           <DemoSection
             page="/voice-bot"
             id="demo"
+            variant="featured"
             title="תשמעו בעצמכם: שיחות עם הבוט"
             subtitle="שלוש שיחות משלושה סוגי עסקים. מתחת לכל שיחה תראו מה קרה במערכת."
           />
