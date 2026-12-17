@@ -181,7 +181,7 @@ export const demos: BotDemo[] = [
     business: "מוסך",
     audio: "/audio/demos/garage-service.mp3",
     duration: "0:38",
-    pages: ["/voice-bot"],
+    pages: ["/voice-bot", "/voice-bot/garage"],
     outcome: "התור נכנס ליומן המוסך, ונשלחה תזכורת בוואטסאפ ללקוח יום לפני.",
     outcomeSteps: [
       { label: "פרטי הרכב נרשמו", at: 12 },
@@ -204,7 +204,7 @@ export const demos: BotDemo[] = [
     business: "רואה חשבון",
     audio: "/audio/demos/accountant-docs.mp3",
     duration: "0:40",
-    pages: ["/voice-bot"],
+    pages: ["/voice-bot", "/voice-bot/accountant"],
     outcome: "הבוט זיהה לקוח קיים, ענה מתוך כרטיס הלקוח ופתח משימה לרואה החשבון.",
     outcomeSteps: [
       { label: "לקוח קיים זוהה", at: 2 },
@@ -227,7 +227,7 @@ export const demos: BotDemo[] = [
     business: "הובלות",
     audio: "/audio/demos/movers-quote.mp3",
     duration: "0:45",
-    pages: ["/voice-bot"],
+    pages: ["/voice-bot", "/voice-bot/movers"],
     outcome: "נפתח ליד עם כל פרטי ההובלה, והמנהל קיבל משימה לשלוח הצעת מחיר.",
     outcomeSteps: [
       { label: "פרטי ההובלה נאספו", at: 26 },
@@ -250,7 +250,7 @@ export const demos: BotDemo[] = [
     business: "עוזר פנימי",
     audio: "/audio/demos/crm-assistant.mp3",
     duration: "0:36",
-    pages: ["/voice-bot"],
+    pages: ["/voice-bot", "/crm"],
     outcome: "הבוט שלף את הליד, ההודעות בוואטסאפ והמשימות, וקבע תזכורת לעובד.",
     outcomeSteps: [
       { label: "נשלף כרטיס הליד", at: 4 },
@@ -264,6 +264,29 @@ export const demos: BotDemo[] = [
       { who: "bot", at: 18, text: "כן, משימה פתוחה של יוסי: לשלוח לו תמונות. עוד לא סומנה כבוצעה." },
       { who: "caller", at: 24, text: "תזכיר לי להתקשר אליו מחר בעשר." },
       { who: "bot", at: 27, text: "קבעתי לך תזכורת למחר ב-10:00 להתקשר לדוד כהן." },
+    ],
+  },
+  {
+    id: "mikveh-booking",
+    title: "מקווה: קביעת שעה בקול אנושי מוקלט",
+    business: "מקווה",
+    audio: "/audio/demos/mikveh-booking.mp3",
+    duration: "0:34",
+    pages: ["/voice-bot/mikveh"],
+    outcome: "השעה נרשמה ביומן המקווה, צוות המקווה רואה את רשימת הערב, ונשלח אישור במסרון. כל מה שהמתקשרת שמעה הוקלט מראש בקול אנושי.",
+    outcomeSteps: [
+      { label: "נבחרה שעה פנויה", at: 12 },
+      { label: "נרשם ביומן המקווה", at: 22 },
+      { label: "אישור נשלח במסרון", at: 26 },
+    ],
+    lines: [
+      { who: "bot", at: 0, text: "שלום וברכה, הגעתם למקווה \"בית יעקב\". לקביעת שעה להערב, אמרו \"הערב\". למועד אחר, אמרו את היום." },
+      { who: "caller", at: 8, text: "הערב." },
+      { who: "bot", at: 10, text: "הערב יש מקום בשמונה ורבע או בתשע. מה מתאים?" },
+      { who: "caller", at: 15, text: "שמונה ורבע." },
+      { who: "bot", at: 17, text: "על איזה שם לרשום?" },
+      { who: "caller", at: 19, text: "כהן." },
+      { who: "bot", at: 22, text: "נרשם להערב בשמונה ורבע. נשלחה אליכם הודעת אישור. ערב טוב." },
     ],
   },
 ];

@@ -33,6 +33,7 @@ export default function DemoVariantB({ demos }: { demos: BotDemo[] }) {
       <div aria-hidden className="pointer-events-none absolute -top-40 start-1/2 h-80 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-brand-primary/15 blur-3xl rtl:translate-x-1/2" />
       <div aria-hidden className="hairline-gold absolute inset-x-0 top-0" />
 
+      {demos.length > 1 && (
       <div className="relative flex flex-col items-center gap-4 px-4 pt-6 sm:pt-8">
         <div className="flex w-full max-w-md items-center justify-between gap-3">
           <ArrowBtn label="השיחה הקודמת" onClick={() => go(-1)}>
@@ -75,6 +76,7 @@ export default function DemoVariantB({ demos }: { demos: BotDemo[] }) {
           })}
         </div>
       </div>
+      )}
 
       <div className="relative grid">
         {demos.map((d, i) => (

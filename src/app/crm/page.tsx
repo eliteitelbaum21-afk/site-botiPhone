@@ -367,7 +367,7 @@ export default function CrmPage() {
         </div>
       </section>
 
-      <DemoSection page="/crm" />
+      <DemoSection page="/crm" title="תשמעו את ה-CRM עונה" subtitle="עובד שואל בטלפון על ליד, והעוזר עונה מתוך הכרטיס, הוואטסאפ והמשימות." more={["accountant-docs", "realestate-viewing"]} />
       <VideoSection page="/crm" />
       <FaqSection items={faq} title="שאלות נפוצות על מערכת CRM" />
       <CtaSection

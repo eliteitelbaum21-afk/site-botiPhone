@@ -1,7 +1,7 @@
 import { Headphones, Phone } from "lucide-react";
 import Reveal from "./Reveal";
 import DemoPlayer, { DemoTabs } from "./DemoPlayer";
-import { demosFor } from "@/lib/demos";
+import { demos, demosFor } from "@/lib/demos";
 import { absoluteUrl, site } from "@/lib/site";
 import JsonLd from "./JsonLd";
 import DemoVariantB from "./demo/DemoVariantB";
@@ -14,11 +14,14 @@ interface DemoSectionProps {
   subtitle?: string;
   /** "featured": one large player with a business switcher and a system timeline */
   variant?: "tabs" | "featured";
+  /** ids of more demos to offer after this page's own (e.g. related niches), so the arrows have somewhere to go */
+  more?: string[];
 }
 
 /** Recorded calls with the bot; renders nothing until recordings exist. */
-export default function DemoSection({ page, id, className = "", title, subtitle, variant = "tabs" }: DemoSectionProps) {
-  const list = demosFor(page);
+export default function DemoSection({ page, id, className = "", title, subtitle, variant = "featured", more = [] }: DemoSectionProps) {
+  const own = demosFor(page);
+  const list = [...own, ...demos.filter((d) => more.includes(d.id) && !own.includes(d))];
   if (list.length === 0) return null;
 
   const headingId = `demo-title-${page.replace(/\W/g, "") || "home"}`;
@@ -49,7 +52,7 @@ export default function DemoSection({ page, id, className = "", title, subtitle,
               {title ?? "תשמעו איך זה נשמע"}
             </h2>
             <p className="text-lg text-gray-400 leading-relaxed">
-              {subtitle ?? "לחצו על שורה בתמלול כדי לקפוץ אליה. מתחת לכל שיחה: מה קרה במערכת אחריה."}
+              {subtitle ?? "לחצו ושמעו. בצד רואים מה קרה במערכת תוך כדי השיחה."}
             </p>
           </div>
         </Reveal>

@@ -54,7 +54,7 @@ export default function HomePage() {
       <ClientLogos />
       <SystemOverview />
       <CampaignsTeaser />
-      <DemoSection page="/" id="demo" />
+      <DemoSection page="/" id="demo" more={["clinic-appointment", "law-intake", "recorded-voice", "crm-assistant"]} />
       <PbxBasics />
       <MigrationBanner />
       <TestimonialsSection />
