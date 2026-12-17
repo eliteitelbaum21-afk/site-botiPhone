@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/examples"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/crm"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/voice-bot"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/voice-bot/real-estate"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/voice-bot/law-firm"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/voice-bot/clinic"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/campaigns"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
@@ -20,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

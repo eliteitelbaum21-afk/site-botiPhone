@@ -271,6 +271,14 @@ export default function CrmPage() {
               </Reveal>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/voice-bot"
+              className="inline-flex items-center gap-2 font-bold text-brand-accent hover:text-white transition-colors"
+            >
+              כל מה שהבוט הטלפוני עושה בשיחה <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

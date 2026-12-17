@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Bot, Pause, Phone, Play, User } from "lucide-react";
+import { Bot, CheckCircle2, Pause, Phone, Play, User } from "lucide-react";
 import type { BotDemo, DemoLine } from "@/lib/demos";
 
 const PLAY_EVENT = "botiphone:demo-play";
@@ -232,6 +232,15 @@ export default function DemoPlayer({ demo }: { demo: BotDemo }) {
           );
         })}
       </ol>
+      {demo.outcome && (
+        <p className="mt-5 flex items-start gap-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/20 px-4 py-3 text-sm sm:text-base text-emerald-100 leading-relaxed">
+          <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-300" />
+          <span>
+            <span className="font-bold">במערכת אחרי השיחה: </span>
+            {demo.outcome}
+          </span>
+        </p>
+      )}
     </div>
   );
 }

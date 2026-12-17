@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import IvrTreeScene from "@/components/scenes/IvrTreeScene";
-import { CalendarClock, FileAudio, ListTree, MessageSquareText, MoonStar, PhoneMissed } from "lucide-react";
+import { ArrowLeft, CalendarClock, FileAudio, ListTree, MessageSquareText, MoonStar, PhoneMissed } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import { absoluteUrl } from "@/lib/site";
 
@@ -84,6 +85,20 @@ export default function IvrPage() {
       faq={faq}
       ctaTitle="רוצים מענה קולי מקצועי?"
       ctaSubtitle="נבנה איתכם את התפריט, נכתוב יחד את הפתיחים ונעלה לאוויר."
-    />
+    >
+      <section className="bg-brand-dark py-8">
+        <div className="container-site">
+          <Link
+            href="/voice-bot"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[15px] sm:text-base"
+          >
+            <span className="text-white/80">רוצים שהמתקשר פשוט יגיד מה הוא צריך?</span>
+            <span className="inline-flex items-center gap-1 font-bold text-brand-accent hover:text-white transition-colors">
+              בוט טלפוני שמבין דיבור <ArrowLeft className="w-4 h-4" />
+            </span>
+          </Link>
+        </div>
+      </section>
+    </ProductPage>
   );
 }

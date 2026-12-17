@@ -12,7 +12,7 @@ const knowledgeLinks = [
   { href: "/blog", label: "כל המאמרים" },
   { href: "/blog/cloud-pbx-guide", label: "המדריך למרכזיה בענן" },
   { href: "/blog/automated-call-campaigns", label: "קמפיין שיחות אוטומטי" },
-  { href: "/blog/phone-bot-for-business", label: "בוט טלפוני לעסק" },
+  { href: "/blog/phone-bot-for-business", label: "IVR או בוט קולי?" },
 ];
 
 export default function Footer() {

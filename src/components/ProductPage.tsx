@@ -52,6 +52,10 @@ interface ProductPageProps {
   faq: FaqItem[];
   ctaTitle: string;
   ctaSubtitle: string;
+  /** intermediate breadcrumb levels between home and this page (e.g. the hub page of a niche page) */
+  parents?: { name: string; href: string }[];
+  /** breadcrumb label of this page; defaults to `name` */
+  crumb?: string;
 }
 
 /**
@@ -76,9 +80,10 @@ export default function ProductPage(props: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "דף הבית", item: site.url },
-      { "@type": "ListItem", position: 2, name: props.name, item: absoluteUrl(props.href) },
-    ],
+      { name: "דף הבית", item: site.url },
+      ...(props.parents ?? []).map((p) => ({ name: p.name, item: absoluteUrl(p.href) })),
+      { name: props.crumb ?? props.name, item: absoluteUrl(props.href) },
+    ].map((el, i) => ({ "@type": "ListItem", position: i + 1, ...el })),
   };
 
   return (
@@ -95,6 +100,33 @@ export default function ProductPage(props: ProductPageProps) {
         bareVisual={props.bareVisual}
         extraAction={props.heroExtraAction}
         source={`hero${props.href}`}
+        breadcrumb={
+          props.parents && props.parents.length > 0 ? (
+            <nav aria-label="פירורי לחם" className="mb-5 text-[13px] text-white/50">
+              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <li>
+                  <Link href="/" className="hover:text-brand-accent transition-colors">
+                    בית
+                  </Link>
+                </li>
+                {props.parents.map((p) => (
+                  <li key={p.href} className="flex items-center gap-1.5">
+                    <span aria-hidden>›</span>
+                    <Link href={p.href} className="hover:text-brand-accent transition-colors">
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+                <li className="flex items-center gap-1.5">
+                  <span aria-hidden>›</span>
+                  <span aria-current="page" className="text-white/75">
+                    {props.crumb ?? props.name}
+                  </span>
+                </li>
+              </ol>
+            </nav>
+          ) : undefined
+        }
       />
 
       {props.afterHero}
