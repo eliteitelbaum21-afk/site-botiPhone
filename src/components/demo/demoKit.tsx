@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { Building2, Check, ChevronDown, Pause, Play, Scale, Stethoscope, Headphones, type LucideIcon } from "lucide-react";
+import { Bot, BookOpen, Building2, Car, Check, ChevronDown, Calculator, Pause, Play, PhoneOutgoing, Scale, Stethoscope, Truck, Wrench, Headphones, type LucideIcon } from "lucide-react";
 import type { BotDemo, DemoLine } from "@/lib/demos";
 
 /** Same event name as DemoPlayer, so every player on a page pauses the others. */
@@ -13,6 +13,13 @@ const icons: Record<string, LucideIcon> = {
   "realestate-viewing": Building2,
   "law-intake": Scale,
   "clinic-appointment": Stethoscope,
+  "after-hours-service": Wrench,
+  "recorded-voice": BookOpen,
+  "outbound-scheduling": PhoneOutgoing,
+  "garage-service": Car,
+  "accountant-docs": Calculator,
+  "movers-quote": Truck,
+  "crm-assistant": Bot,
 };
 export const demoIcon = (id: string): LucideIcon => icons[id] ?? Headphones;
 
