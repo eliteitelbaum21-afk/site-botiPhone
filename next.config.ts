@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async redirects() {
     return [
+      // www.botiphone.com → botiphone.com (one canonical host for Google)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.botiphone.com" }],
+        destination: "https://botiphone.com/:path*",
+        permanent: true,
+      },
       { source: "/pbx", destination: "/cloud-pbx", permanent: false },
       { source: "/ai-agents", destination: "/voice-bot", permanent: false },
       { source: "/pricing", destination: "/contact", permanent: true },
