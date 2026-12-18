@@ -8,13 +8,14 @@ import JsonLd from "./JsonLd";
 import VideoSection from "./VideoSection";
 import UseCaseCard from "./UseCaseCard";
 import Reveal from "./Reveal";
+import ReadMoreRow from "./ReadMoreRow";
 import FeatureGrid from "./blocks/FeatureGrid";
 import StepsRail from "./blocks/StepsRail";
 import SectionHead from "./blocks/SectionHead";
 import { useCasesFor } from "@/lib/examples";
 import { demosFor } from "@/lib/demos";
 import DemoSection from "./DemoSection";
-import { relatedProducts } from "@/lib/products";
+import { productArticles, relatedProducts } from "@/lib/products";
 import { absoluteUrl, site } from "@/lib/site";
 
 export interface ProductFeature {
@@ -213,6 +214,8 @@ export default function ProductPage(props: ProductPageProps) {
           </div>
         </div>
       </section>
+
+      <ReadMoreRow slugs={productArticles[props.href] ?? []} />
 
       <CtaSection title={props.ctaTitle} subtitle={props.ctaSubtitle} />
     </>

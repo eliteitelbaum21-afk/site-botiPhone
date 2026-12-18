@@ -24,17 +24,17 @@ import DemoSection from "@/components/DemoSection";
 import Reveal from "@/components/Reveal";
 import StepsRail from "@/components/blocks/StepsRail";
 import SectionHead from "@/components/blocks/SectionHead";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
-const TITLE = "בוט טלפוני AI בעברית לעסק: סוכן קולי שקובע תורים";
+const TITLE = "בוט טלפוני AI בעברית לעסק: עונה וקובע תורים";
 const DESCRIPTION =
-  "בוט טלפוני AI שעונה לטלפון של העסק בעברית, מבין דיבור חופשי, קובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו לשיחות לדוגמה.";
+  "בוט טלפוני AI (בוט קולי) שעונה לטלפון של העסק בעברית, קובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | בוטיפון` },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/voice-bot" },
-  openGraph: { title: `${TITLE} | בוטיפון`, description: DESCRIPTION, url: absoluteUrl("/voice-bot") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/voice-bot") },
 };
 
 const capabilities = [

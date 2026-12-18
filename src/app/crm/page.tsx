@@ -23,21 +23,23 @@ import CtaButton from "@/components/CtaButton";
 import CtaSection from "@/components/CtaSection";
 import DemoSection from "@/components/DemoSection";
 import FaqSection, { type FaqItem } from "@/components/FaqSection";
+import HeroEnter from "@/components/HeroEnter";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import VideoSection from "@/components/VideoSection";
 import CallScene from "@/components/crm/CallScene";
 import SchedulingRoomDemo from "@/components/crm/SchedulingRoomDemo";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
 
-const TITLE = `מערכת CRM עם מרכזייה ו-AI — CRM שממלא את עצמו | ${site.name}`;
+const TITLE = "מערכת CRM לעסק עם מרכזייה מובנית וניהול לידים";
 const DESCRIPTION =
-  "מערכת CRM שמחוברת לטלפון של העסק: כרטיס לקוח קופץ בשיחה, הקלטה, תמלול וסיכום נכנסים לבד, והבוט עונה, מתקשר ומתאם פגישות.";
+  "מערכת CRM וניהול לידים שמחוברת לטלפון: כרטיס לקוח קופץ בשיחה, כל שיחה נרשמת עם הקלטה, תמלול וסיכום, ובוט AI חוזר ללידים וקובע פגישות.";
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/crm" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: absoluteUrl("/crm") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/crm") },
 };
 
 const leadDay = [
@@ -100,29 +102,51 @@ const faq: FaqItem[] = [
   },
 ];
 
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "מערכת CRM וניהול לידים",
+  serviceType: "CRM / ניהול לידים",
+  provider: { "@type": "Organization", name: site.name, url: site.url },
+  areaServed: "IL",
+  description: DESCRIPTION,
+  url: absoluteUrl("/crm"),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "דף הבית", item: site.url },
+    { "@type": "ListItem", position: 2, name: "CRM ולידים", item: absoluteUrl("/crm") },
+  ],
+};
+
 export default function CrmPage() {
   return (
     <>
+      <JsonLd data={serviceJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       {/* 1. Hero + the show moment */}
       <section className="relative overflow-hidden pt-24 pb-14 lg:pt-36 lg:pb-24">
         <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(70%_60%_at_50%_30%,black,transparent)] pointer-events-none" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] max-w-full h-[600px] bg-brand-secondary/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="container-site relative z-10 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center">
           <div className="min-w-0">
-            <Reveal>
+            <HeroEnter>
               <p className="eyebrow mb-5">CRM ולידים</p>
-            </Reveal>
-            <Reveal delay={0.05}>
+            </HeroEnter>
+            <HeroEnter delay={0.05}>
               <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-6xl font-black tracking-tight mb-5">
                 מערכת CRM <span className="text-gradient">שממלאת את עצמה</span> מהשיחות
               </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </HeroEnter>
+            <HeroEnter delay={0.1}>
               <p className="text-base sm:text-lg text-white/70 mb-8 leading-relaxed max-w-xl">
                 כרטיס הלקוח קופץ בשיחה, וכל שיחה נרשמת בו לבד.
               </p>
-            </Reveal>
-            <Reveal delay={0.15}>
+            </HeroEnter>
+            <HeroEnter delay={0.15}>
               <div className="flex flex-wrap gap-3">
                 <CtaButton variant="primary" intent="demo" source="crm-hero" className="w-full sm:w-auto">
                   קבעו הדגמה
@@ -133,8 +157,8 @@ export default function CrmPage() {
                   <span dir="ltr">{site.phone}</span>
                 </a>
               </div>
-            </Reveal>
-            <Reveal delay={0.2}>
+            </HeroEnter>
+            <HeroEnter delay={0.2}>
               <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-lg text-[13px] min-[380px]:text-sm sm:text-[15px] text-white/80">
                 {["כרטיס קופץ בשיחה", "תמלול וסיכום לבד", "שדות מתמלאים מהשיחה", "תמיד יש צעד הבא"].map((t) => (
                   <li key={t} className="flex items-start gap-2 leading-snug">
@@ -142,7 +166,7 @@ export default function CrmPage() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </HeroEnter>
           </div>
           <div className="w-full min-w-0">
             <Reveal y={24} delay={0.1}>

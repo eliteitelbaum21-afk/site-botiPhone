@@ -460,3 +460,15 @@ body {
 }
 .demo-scroll { scrollbar-width: none; }
 .demo-scroll::-webkit-scrollbar { display: none; }
+
+/* Hero text entrance (HeroEnter): a short rise, never transparent, so the H1 paints before JS loads */
+@keyframes hero-enter {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+.hero-enter {
+  animation: hero-enter 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter { animation: none; }
+}

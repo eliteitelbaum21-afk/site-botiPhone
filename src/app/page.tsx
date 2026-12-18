@@ -9,18 +9,17 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import DemoSection from "@/components/DemoSection";
 import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
-import { site } from "@/lib/site";
+import { site, withBrand } from "@/lib/site";
 
-const homeTitle = `מרכזייה לעסק, CRM ועובד AI — מערכת אחת | ${site.name}`;
+const homeTitle = withBrand("מרכזייה לעסק, CRM ובוט טלפוני AI במערכת אחת");
 const homeDescription =
-  "מרכזייה לעסק בענן עם CRM ועובד AI במערכת אחת: כרטיס לקוח קופץ בשיחה, כל שיחה מוקלטת ומתומללת לבד, ובוט שעונה בעברית. בלי חומרה, עם המספר הקיים.";
+  "בוטיפון (botiPhone): מרכזייה בענן ו-CRM במערכת אחת, עם בוט טלפוני AI שעונה בעברית, קובע תורים, מתעד כל שיחה ומחזיר לקוחות. עם המספר הקיים, בלי חומרה.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
   description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: { title: homeTitle, description: homeDescription, url: site.url },
-  twitter: { title: homeTitle, description: homeDescription },
 };
 
 const homeFaq = [
