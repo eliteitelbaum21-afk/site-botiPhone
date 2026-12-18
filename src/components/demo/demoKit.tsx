@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { Bot, BookOpen, Building2, Car, Check, ChevronDown, Calculator, Pause, Play, PhoneOutgoing, Scale, Stethoscope, Truck, Wrench, Headphones, type LucideIcon } from "lucide-react";
+import { Bot, BookOpen, Building2, Car, Check, ChevronDown, Calculator, FileAudio, Headset, ListTree, Smartphone, Voicemail, Pause, Play, PhoneOutgoing, Scale, Stethoscope, Truck, Wrench, Headphones, type LucideIcon } from "lucide-react";
 import type { BotDemo, DemoLine } from "@/lib/demos";
 
 /** Same event name as DemoPlayer, so every player on a page pauses the others. */
@@ -20,6 +20,11 @@ const icons: Record<string, LucideIcon> = {
   "accountant-docs": Calculator,
   "movers-quote": Truck,
   "crm-assistant": Bot,
+  "ivr-menu": ListTree,
+  "cloud-pbx-ring": Smartphone,
+  "call-center-queue": Headset,
+  "call-recording-summary": FileAudio,
+  "after-hours-voicemail": Voicemail,
 };
 export const demoIcon = (id: string): LucideIcon => icons[id] ?? Headphones;
 
@@ -283,7 +288,7 @@ export function Transcript({ demo, a, className = "" }: { demo: BotDemo; a: Demo
               className={`max-w-[88%] rounded-2xl border px-3.5 py-2 text-right transition-shadow focus-visible:outline-2 focus-visible:outline-brand-accent ${tone} ${on ? "shadow-[0_0_0_1px_rgba(226,194,125,0.7)]" : ""}`}
             >
               <span className={`block text-[0.6875rem] font-semibold mb-0.5 ${line.who === "bot" ? "text-brand-accent" : line.who === "agent" ? "text-emerald-200" : "text-white/50"}`}>
-                {whoLabel[line.who]}
+                {line.who === "bot" && demo.botLabel ? demo.botLabel : whoLabel[line.who]}
               </span>
               <span className="block text-sm leading-relaxed text-white/90">{line.text}</span>
             </button>
