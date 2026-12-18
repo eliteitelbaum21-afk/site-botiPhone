@@ -12,6 +12,7 @@ const navLinks = [
   { href: "/crm", label: "CRM" },
   { href: "/campaigns", label: "קמפיינים" },
   { href: "/blog", label: "מרכז ידע" },
+  { href: "/about", label: "מי אנחנו" },
 ];
 
 export default function Navbar() {
@@ -191,6 +192,7 @@ export default function Navbar() {
             <div className="h-px bg-white/10 my-4" />
             <MobileLink href="/examples" active={pathname === "/examples"} label="לפי סוג עסק" />
             <MobileLink href="/blog" active={pathname.startsWith("/blog")} label="מרכז ידע" />
+            <MobileLink href="/about" active={pathname === "/about"} label="מי אנחנו" />
             <a href={site.appUrl} className="flex items-center gap-3 py-3.5 px-3 text-lg font-semibold text-gray-300">
               <LogIn size={20} />
               כניסה למערכת
