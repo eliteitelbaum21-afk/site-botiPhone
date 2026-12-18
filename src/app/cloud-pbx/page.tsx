@@ -4,17 +4,17 @@ import Link from "next/link";
 import { ArrowLeft, Bot, ContactRound, Database, Headphones, ListTree, Mic, Network, PhoneCall, Plug, Smartphone } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import Reveal from "@/components/Reveal";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
-const TITLE = "מרכזיה בענן לעסק — מרכזייה וירטואלית עם CRM ו-AI";
+const TITLE = "מרכזייה וירטואלית לעסק: מרכזיה בענן עם המספר הקיים";
 const DESCRIPTION =
-  "מרכזיה בענן (מרכזייה וירטואלית): שלוחות, IVR, נציגים, הקלטות וניוד מספר, בלי חומרה. טלפוניה בענן עם CRM ובוט קולי באותה מערכת.";
+  "מרכזייה וירטואלית (מרכזיה בענן) לעסק: שלוחות, מענה קולי, נציגים והקלטות. עונים מהמשרד, מהמחשב או מהנייד. בלי חומרה, עם ניוד המספר הקיים.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/cloud-pbx" },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl("/cloud-pbx") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/cloud-pbx") },
 };
 
 const features = [

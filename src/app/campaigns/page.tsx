@@ -7,23 +7,25 @@ import DemoSection from "@/components/DemoSection";
 import FaqSection from "@/components/FaqSection";
 import VideoSection from "@/components/VideoSection";
 import CtaSection from "@/components/CtaSection";
+import ReadMoreRow from "@/components/ReadMoreRow";
+import { productArticles } from "@/lib/products";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import SectionHead from "@/components/blocks/SectionHead";
 import StepsRail from "@/components/blocks/StepsRail";
 import { CampaignTypes, LiveBoardMini } from "@/components/campaigns/CampaignMinis";
 import { demosFor } from "@/lib/demos";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
 
-const TITLE = "חייגן אוטומטי והודעות קוליות — קמפיין שיחות עם בוט";
+const TITLE = "חייגן אוטומטי לעסק: קמפיין שיחות והודעות קוליות AI";
 const DESCRIPTION =
-  "חייגן אוטומטי לעסק: הודעות קוליות מוקלטות או אישיות עם שם, קמפיין שיחות עם בוט AI שמסנן ומעביר לנציג, ובוט שמתאם פגישות. התוצאות חוזרות ל-CRM.";
+  "חייגן אוטומטי לעסק: הודעות קוליות מוקלטות או אישיות, קמפיין שיחות עם בוט AI שמסנן ומעביר לנציג, ותיאום פגישות. כל תשובה חוזרת לכרטיס ב-CRM.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/campaigns" },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl("/campaigns") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/campaigns") },
 };
 
 const howSteps = [
@@ -179,9 +181,9 @@ export default function CampaignsPage() {
       <section className="bg-brand-deep pb-14">
         <div className="container-site grid grid-cols-2 gap-3 md:grid-cols-3">
           {[
-            { href: "/voice-bot", icon: MessageSquareText, label: "סוכן AI טלפוני" },
+            { href: "/voice-bot", icon: MessageSquareText, label: "בוט טלפוני AI" },
             { href: "/crm", icon: Users, label: "CRM ולידים" },
-            { href: "/blog/automated-call-campaigns", icon: ListChecks, label: "המדריך לקמפיין שיחות" },
+            { href: "/call-center", icon: ListChecks, label: "מוקד ונציגים" },
           ].map((l) => (
             <Link
               key={l.href}
@@ -195,6 +197,8 @@ export default function CampaignsPage() {
           ))}
         </div>
       </section>
+
+      <ReadMoreRow slugs={productArticles["/campaigns"]} />
 
       {/* 8. CTA */}
       <CtaSection title="יש לכם רשימה שמחכה לשיחה?" subtitle="ספרו לנו למי צריך להתקשר, ונבנה איתכם את הקמפיין הראשון." />

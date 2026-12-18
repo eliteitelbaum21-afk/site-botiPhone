@@ -12,18 +12,18 @@ import {
   PhoneForwarded,
 } from "lucide-react";
 import NicheLanding, { type NicheConfig } from "@/components/niche/NicheLanding";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
 const HREF = "/voice-bot/real-estate";
-const TITLE = 'בוט טלפוני למתווכי נדל"ן: כל פנייה הופכת לצפייה';
+const TITLE = 'בוט טלפוני למתווכי נדל"ן: עונה, מסנן וקובע צפייה';
 const DESCRIPTION =
-  'בוט טלפוני למתווכי נדל"ן: עונה בעברית כשאתם בצפייה, שואל על תקציב, מטרה ומשכנתא, פותח ליד ב-CRM וקובע צפייה ביומן. כל שיחה מוקלטת ומסוכמת.';
+  'בוט טלפוני למתווכי נדל"ן: עונה בעברית כשאתם בצפייה, שואל על תקציב, מטרה ומשכנתא, פותח ליד ב-CRM וקובע צפייה ביומן. האזינו לשיחה לדוגמה.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: HREF },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl(HREF) },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl(HREF) },
 };
 
 const config: NicheConfig = {

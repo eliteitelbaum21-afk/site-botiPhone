@@ -25,9 +25,25 @@ export const products: ProductLink[] = [
   { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן עם אותו מספר", group: "phone" },
-  { href: "/voice-bot", label: "סוכן AI טלפוני", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
+  { href: "/voice-bot", label: "בוט טלפוני AI", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
   { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
 ];
+
+/** Niche landing pages of the voice bot: navbar "לפי ענף" group and the footer column. */
+export const industries: { href: string; label: string }[] = [
+  { href: "/voice-bot/real-estate", label: 'בוט טלפוני למתווכי נדל"ן' },
+  { href: "/voice-bot/law-firm", label: "בוט טלפוני לעורכי דין" },
+  { href: "/voice-bot/clinic", label: "קביעת תורים למרפאות" },
+];
+
+/** The two blog articles of each product's topic: the "קראו עוד" row at the bottom of the product page. */
+export const productArticles: Record<string, string[]> = {
+  "/ivr": ["ivr-business-guide", "phone-bot-for-business"],
+  "/cloud-pbx": ["cloud-pbx-guide", "virtual-vs-physical-pbx"],
+  "/pbx-migration": ["bezeq-pbx-migration", "copper-switch-off"],
+  "/campaigns": ["auto-dialer", "automated-call-campaigns"],
+  "/call-recording": ["call-recording-business", "call-transcription"],
+};
 
 export const productsIn = (group: ProductGroup) => products.filter((p) => p.group === group);
 

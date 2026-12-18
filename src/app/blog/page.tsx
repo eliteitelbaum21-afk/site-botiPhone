@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock } from "lucide-react";
+import HeroEnter from "@/components/HeroEnter";
 import Reveal from "@/components/Reveal";
 import CtaSection from "@/components/CtaSection";
 import JsonLd from "@/components/JsonLd";
 import { getAllPosts } from "@/lib/blog";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
+
+const TITLE = "מרכז ידע: בוט טלפוני AI, מרכזייה בענן ו-CRM";
+const DESCRIPTION =
+  "מדריכים והשוואות לעסקים: בוט טלפוני AI, מזכירה וירטואלית, מערכת IVR, מרכזייה וירטואלית, הקלטת שיחות וקמפיין שיחות אוטומטי. בעברית פשוטה.";
 
 export const metadata: Metadata = {
-  title: "מרכז ידע — מאמרים על בוט טלפוני, קמפיינים ומרכזיה בענן",
-  description:
-    "מדריכים, השוואות וטיפים מעולם התקשורת העסקית: בוט טלפוני, מענה קולי חכם, קמפיין שיחות אוטומטי, מרכזיה בענן ובקרת איכות שיחות עם AI.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "מרכז ידע | BotiPhone",
-    description:
-      "מדריכים והשוואות מעולם הבוטים הקוליים, הקמפיינים והמרכזיות בענן.",
-    url: absoluteUrl("/blog"),
-  },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/blog") },
 };
 
 export default function BlogIndexPage() {
@@ -45,17 +44,17 @@ export default function BlogIndexPage() {
       <section className="relative pt-32 pb-16 lg:pt-44 overflow-hidden bg-grid">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-brand-primary/15 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <Reveal>
+          <HeroEnter>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight">
-              מרכז <span className="text-gradient">ידע ומאמרים</span>
+              מרכז ידע: <span className="text-gradient">בוט טלפוני AI, מרכזייה ו-CRM</span>
             </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </HeroEnter>
+          <HeroEnter delay={0.1}>
             <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
               מדריכים, השוואות ותובנות מעולם הבוטים הקוליים, הקמפיינים האוטומטיים
-              והמרכזיות בענן — כל מה שעסק צריך לדעת על תקשורת חכמה.
+              והמרכזיות בענן. כל מה שעסק צריך לדעת על תקשורת חכמה.
             </p>
-          </Reveal>
+          </HeroEnter>
         </div>
       </section>
 

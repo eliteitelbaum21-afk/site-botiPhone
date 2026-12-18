@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import HeroEnter from "@/components/HeroEnter";
 import Reveal from "@/components/Reveal";
 import UseCaseCard from "@/components/UseCaseCard";
 import CtaSection from "@/components/CtaSection";
 import JsonLd from "@/components/JsonLd";
 import { useCases } from "@/lib/examples";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
+
+const TITLE = "דוגמאות למענה טלפוני לעסק לפי ענף: מה הלקוח שומע";
+const DESCRIPTION =
+  "שש דוגמאות לפי סוג עסק: מרפאה, משרד, חנות, מוקד שירות, מוקד מכירות וקו מידע. צעד אחר צעד, מה המתקשר שומע ומה קורה במערכת.";
 
 export const metadata: Metadata = {
-  title: "דוגמאות למרכזייה לעסק — מה הלקוח שומע כשהוא מתקשר",
-  description:
-    "דוגמאות אמיתיות לשימוש במרכזיה בענן: מרפאה, משרד, חנות, מוקד שירות, מוקד מכירות וקו מידע. צעד אחר צעד, מה המתקשר שומע ומה קורה מאחורי הקלעים.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/examples" },
-  openGraph: {
-    title: "דוגמאות שימוש במרכזייה | BotiPhone",
-    description: "מרפאה, משרד, חנות, מוקד שירות ומוקד מכירות: ככה נשמעת המרכזייה.",
-    url: absoluteUrl("/examples"),
-  },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/examples") },
 };
 
 const breadcrumbJsonLd = {
@@ -35,7 +35,7 @@ export default function ExamplesPage() {
       <section className="relative pt-32 pb-12 lg:pt-44 overflow-hidden bg-grid">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[600px] bg-brand-primary/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <Reveal>
+          <HeroEnter>
             <p className="text-brand-accent font-semibold mb-3">דוגמאות</p>
             <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
               ככה נשמעת המרכזייה <span className="text-gradient">אצל עסקים כמו שלכם</span>
@@ -43,8 +43,8 @@ export default function ExamplesPage() {
             <p className="text-lg md:text-xl text-gray-400 leading-relaxed">
               בחרו את סוג העסק, וראו צעד אחר צעד מה המתקשר שומע ומה קורה מאחורי הקלעים.
             </p>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </HeroEnter>
+          <HeroEnter delay={0.1}>
             <nav aria-label="סוגי עסקים" className="flex flex-wrap justify-center gap-2 mt-10">
               {useCases.map((u) => (
                 <Link
@@ -56,7 +56,7 @@ export default function ExamplesPage() {
                 </Link>
               ))}
             </nav>
-          </Reveal>
+          </HeroEnter>
         </div>
       </section>
 

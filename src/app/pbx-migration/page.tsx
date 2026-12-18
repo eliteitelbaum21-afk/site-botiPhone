@@ -3,18 +3,17 @@ import { Check, PhoneCall, ShieldCheck, Undo2, Wrench, X } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import { MigrationVisual } from "@/components/ProductVisuals";
 import Reveal from "@/components/Reveal";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
+
+const TITLE = "החלפת מרכזייה ישנה במרכזייה וירטואלית, אותו מספר";
+const DESCRIPTION =
+  "איך מחליפים מרכזייה ישנה (בזק, סנטריקס, פנסוניק) במרכזייה וירטואלית: מקימים במקביל, מניידים את המספר הקיים ועוברים בלי השבתה ובלי טכנאי.";
 
 export const metadata: Metadata = {
-  title: "החלפת מרכזייה בזק ומרכזיה סנטריקס — מעבר לענן עם אותו מספר",
-  description:
-    "מעבר ממרכזייה בזק, מרכזיה סנטריקס, מרכזיית פנסוניק ישנה או מרכזיה של 015 למרכזיה בענן: ניוד מספר בזק הקיים, אותן שלוחות ואותו תפריט, בלי השבתה ובלי טכנאי מרכזיות.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/pbx-migration" },
-  openGraph: {
-    title: "החלפת מרכזייה בזק ומרכזיה סנטריקס | BotiPhone",
-    description: "ניוד המספר הקיים, אותן שלוחות ואותו תפריט, בלי השבתה.",
-    url: absoluteUrl("/pbx-migration"),
-  },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/pbx-migration") },
 };
 
 const features = [
@@ -113,7 +112,7 @@ export default function PbxMigrationPage() {
             </Reveal>
             <Reveal delay={0.05}>
               <div className="card-lux ring-1 ring-brand-primary/40 p-5 sm:p-7 h-full">
-                <h3 className="font-bold mb-4"><span className="text-gradient">מרכזיה בענן BotiPhone</span></h3>
+                <h3 className="font-bold mb-4"><span className="text-gradient">מרכזיה בענן של בוטיפון</span></h3>
                 <ul className="space-y-3">
                   {comparison.map((row) => (
                     <li key={row.feature} className="flex items-start gap-2.5 text-[15px]">
@@ -125,7 +124,7 @@ export default function PbxMigrationPage() {
               </div>
             </Reveal>
           </div>
-          <p className="text-xs text-white/50 mt-5 text-center">שמות הספקים מוזכרים לצורך תיאור המעבר בלבד. BotiPhone אינה קשורה אליהם.</p>
+          <p className="text-xs text-white/50 mt-5 text-center">שמות הספקים מוזכרים לצורך תיאור המעבר בלבד. בוטיפון אינה קשורה אליהם.</p>
         </div>
       </section>
     </ProductPage>
