@@ -11,7 +11,7 @@ export const site = {
   phone: "03-930-6454",
   phoneIntl: "+97239306454",
   whatsapp: "97239306454",
-  email: "eli@botiphone.com",
+  email: "system@botiphone.com",
   address: "תל אביב, ישראל",
   appUrl: "https://pbx.botiphone.com/",
   /** A number visitors can call to talk to the bot (the business line is answered by the AI bot). Shown next to the demo player when set. */
