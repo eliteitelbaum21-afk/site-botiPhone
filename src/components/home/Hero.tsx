@@ -1,15 +1,21 @@
-import { ArrowLeft, Check, Phone } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import CtaButton from "@/components/CtaButton";
+import HeroEnter from "@/components/HeroEnter";
 import Reveal from "@/components/Reveal";
 import CallScene from "@/components/crm/CallScene";
 import { demosFor } from "@/lib/demos";
 import { site } from "@/lib/site";
 
-const promises = ["שומרים על המספר הקיים", "בלי חומרה ובלי טכנאי"];
+const promises = [
+  "הבוט עונה גם כשכולם עסוקים, קובע תור ופותח ליד",
+  "כל שיחה מוקלטת, מתומללת ומסוכמת בכרטיס הלקוח",
+  "עוברים עם המספר הקיים, בלי חומרה ובלי טכנאי",
+];
 
 /**
  * Home hero. Desktop (RTL): text on the right, CallScene on the left.
- * Mobile: H1, one line, CTA + phone, promises, then CallScene full width.
+ * Mobile: eyebrow, H1, one line, promises, two CTAs + phone line, then CallScene full width.
+ * The text column uses HeroEnter (CSS only, never transparent) so the H1 is the LCP without waiting for JS.
  * (The default CallScene size is used: in `compact` the card's next-step row is clipped.)
  */
 export default function Hero() {
@@ -22,45 +28,48 @@ export default function Hero() {
 
       <div className="container-site relative z-10 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
         <div className="min-w-0">
-          <Reveal>
-            <h1 className="text-[2.35rem] min-[400px]:text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem] font-black tracking-tight">
-              מרכזייה לעסק, CRM ועובד AI. <br />
-              <span className="text-gradient whitespace-nowrap">מערכת אחת.</span>
+          <HeroEnter>
+            <p className="eyebrow mb-4">מרכזייה לעסק · CRM · בוט טלפוני AI</p>
+            <h1 className="text-[2.1rem] min-[400px]:text-[2.3rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-black tracking-tight">
+              מרכזייה ו-CRM במערכת אחת. <br className="hidden sm:block" />
+              <span className="text-gradient">עם בוט טלפוני AI שעונה לכל שיחה.</span>
             </h1>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-md">
-              עם עובד AI בתוכה שעונה לטלפון, מתעד כל שיחה ומחזיר לקוחות.
+          </HeroEnter>
+          <HeroEnter delay={0.08}>
+            <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-lg">
+              בוטיפון עונה לטלפון של העסק, מתעד כל שיחה בכרטיס הלקוח ומחזיר את מי שעוד לא סגר. בעברית, עם המספר שכבר יש לכם.
             </p>
-          </Reveal>
-          <Reveal delay={0.14}>
+          </HeroEnter>
+          <HeroEnter delay={0.14}>
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaButton variant="primary" intent="demo" source="hero" className="w-full sm:w-auto">
-                קבעו הדגמה <ArrowLeft className="w-5 h-5" />
+                קבעו הדגמה של 15 דקות <ArrowLeft className="w-5 h-5" />
               </CtaButton>
-              <a href={`tel:${site.phoneIntl}`} className="btn-ghost flex-1 sm:flex-none">
-                <Phone className="w-5 h-5 text-brand-accent" />
-                <span dir="ltr">{site.phone}</span>
-              </a>
               {hasDemo && (
-                <a href="#demo" className="btn-ghost flex-1 sm:flex-none">
-                  ▶ תשמעו את הבוט
+                <a href="#demo" className="btn-ghost w-full sm:w-auto">
+                  ▶ הקשיבו לבוט בשיחה
                 </a>
               )}
             </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] sm:text-[15px] text-white/80">
+            <p className="mt-4 text-[13px] sm:text-sm text-white/60">
+              בלי התחייבות. מדברים עם בן אדם:{" "}
+              <a href={`tel:${site.phoneIntl}`} dir="ltr" className="font-semibold text-white/85 hover:text-brand-accent transition-colors">
+                {site.phone}
+              </a>
+            </p>
+          </HeroEnter>
+          <HeroEnter delay={0.2}>
+            <ul className="mt-6 space-y-2.5 text-[14px] sm:text-[15px] text-white/80">
               {promises.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-brand-primary/20 flex items-center justify-center shrink-0">
+                <li key={p} className="flex items-start gap-2 leading-snug">
+                  <span className="w-5 h-5 mt-px rounded-full bg-brand-primary/20 flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5 text-brand-accent" />
                   </span>
                   {p}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </HeroEnter>
         </div>
 
         <Reveal delay={0.1} y={24} className="min-w-0">

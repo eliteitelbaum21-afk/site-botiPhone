@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import QueueBoardScene from "@/components/scenes/QueueBoardScene";
 import { Activity, Award, Clock4, ListOrdered, PhoneForwarded, UsersRound } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
-const TITLE = "מוקד טלפוני בענן — נציגים, תור המתנה ודירוג שיחות";
+const TITLE = "מוקד טלפוני בענן: נציגים, תור המתנה ובקרת שיחות AI";
 const DESCRIPTION =
-  "מערכת למוקד טלפוני, מוקד שירות לקוחות ומוקד מכירות: חיוג לנציגים, תור המתנה, סטטוס חי, חייגן רציף ודירוג שיחות לפי הקריטריונים שלכם.";
+  "מערכת למוקד טלפוני, מוקד שירות ומוקד מכירות: חיוג לנציגים, תור המתנה, סטטוס חי, חייגן רציף, דוחות ודירוג שיחות אוטומטי לפי הקריטריונים שלכם.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/call-center" },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl("/call-center") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/call-center") },
 };
 
 const features = [

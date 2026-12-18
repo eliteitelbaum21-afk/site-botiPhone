@@ -13,18 +13,18 @@ import {
   Shuffle,
 } from "lucide-react";
 import NicheLanding, { type NicheConfig } from "@/components/niche/NicheLanding";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
 const HREF = "/voice-bot/law-firm";
 const TITLE = "בוט טלפוני למשרד עורכי דין: סינון פניות והעברה";
 const DESCRIPTION =
-  "בוט טלפוני למשרד עורכי דין: עונה בעברית, שואל שאלות סינון לפי תחום, פותח פנייה ב-CRM ומעביר לעורך הדין הנכון עם סיכום. כל שיחה מוקלטת ומתומללת.";
+  "בוט טלפוני למשרד עורכי דין: עונה בעברית, שואל שאלות סינון לפי תחום, פותח פנייה ב-CRM ומעביר לעורך הדין הנכון עם סיכום. בלי ייעוץ, רק קבלה מסודרת.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: HREF },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl(HREF) },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl(HREF) },
 };
 
 const config: NicheConfig = {

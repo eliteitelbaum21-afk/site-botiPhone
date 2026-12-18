@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
         destination: "https://botiphone.com/:path*",
         permanent: true,
       },
-      { source: "/pbx", destination: "/cloud-pbx", permanent: false },
-      { source: "/ai-agents", destination: "/voice-bot", permanent: false },
+      { source: "/pbx", destination: "/cloud-pbx", permanent: true },
+      { source: "/ai-agents", destination: "/voice-bot", permanent: true },
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/api-integrations", destination: "/cloud-pbx#api", permanent: true },
       // the IVR-vs-bot article lives on the older URL (cannibalization fix); keep the planned slug working

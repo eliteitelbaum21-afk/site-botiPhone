@@ -3,18 +3,17 @@ import Link from "next/link";
 import IvrTreeScene from "@/components/scenes/IvrTreeScene";
 import { ArrowLeft, CalendarClock, FileAudio, ListTree, MessageSquareText, MoonStar, PhoneMissed } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
+
+const TITLE = "מערכת IVR לעסק: מענה קולי, תפריט וניתוב שיחות";
+const DESCRIPTION =
+  "מערכת IVR לעסק: תפריט קולי \"לשירות הקש 1\", פתיח מוקלט מטקסט, ניתוב לפי שעות, שבת וחג ותא קולי מתומלל. משנים לבד מהדפדפן, בלי טכנאי.";
 
 export const metadata: Metadata = {
-  title: "מערכת IVR לעסק — מענה קולי ותפריט \"הקש 1\"",
-  description:
-    "מערכת IVR ומענה קולי לעסק: \"לשירות הקש 1\", פתיחים מטקסט, מוזיקת המתנה וניתוב שיחות לפי שעות, שבת ומה שהמתקשר אומר. מגדירים מהדפדפן.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/ivr" },
-  openGraph: {
-    title: "מערכת IVR לעסק — מענה קולי ותפריט \"הקש 1\" | BotiPhone",
-    description: "מערכת IVR: פתיחים, \"לשירות הקש 1\", מוזיקת המתנה, ניתוב שיחות לפי שעות ותא קולי.",
-    url: absoluteUrl("/ivr"),
-  },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/ivr") },
 };
 
 const features = [

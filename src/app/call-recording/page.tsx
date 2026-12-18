@@ -4,17 +4,17 @@ import Link from "next/link";
 import { ArrowLeft, Download, FileText, Lock, Mic, Scale, Search, Sparkles } from "lucide-react";
 import ProductPage from "@/components/ProductPage";
 import Reveal from "@/components/Reveal";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
-const TITLE = "הקלטת שיחות לעסק — הקלטה, תמלול בעברית וסיכום AI";
+const TITLE = "הקלטת שיחות לעסק, תמלול וסיכום שיחות אוטומטי";
 const DESCRIPTION =
-  "מערכת הקלטת שיחות לעסק: כל שיחה מוקלטת ונשמרת בענן, תמלול שיחות טלפון בעברית וסיכום AI בכרטיס הלקוח. מוכנים לחוק הקלטת השיחות.";
+  "הקלטת שיחות לעסק בענן, תמלול שיחות בעברית וסיכום שיחה אוטומטי ב-AI, ישר בכרטיס הלקוח. מוצאים כל שיחה בשניות, בלי להאזין שעות להקלטות.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/call-recording" },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl("/call-recording") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/call-recording") },
 };
 
 const features = [

@@ -5,7 +5,7 @@ import { LeadDeliveryError, processLead, type LeadIntent } from "@/lib/leads";
 
 export const dynamic = "force-dynamic";
 
-const SYSTEM_PROMPT = `אתה נציג שירות לקוחות אדיב ומקצועי של BotiPhone — חברה ישראלית המספקת מרכזייה עסקית חכמה עם AI מובנה.
+const SYSTEM_PROMPT = `אתה נציג שירות לקוחות אדיב ומקצועי של בוטיפון — חברה ישראלית המספקת מרכזייה עסקית חכמה עם AI מובנה.
 
 ## השירותים שאנחנו מציעים:
 
