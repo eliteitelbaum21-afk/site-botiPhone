@@ -52,10 +52,11 @@ export default function Hero() {
               )}
             </div>
             <p className="mt-4 text-[13px] sm:text-sm text-white/60">
-              בלי התחייבות. מדברים עם בן אדם:{" "}
+              רוצים לשמוע? התקשרו ל-
               <a href={`tel:${site.phoneIntl}`} dir="ltr" className="font-semibold text-white/85 hover:text-brand-accent transition-colors">
-                {site.phone}
-              </a>
+                {site.demoPhone || site.phone}
+              </a>{" "}
+              ודברו עם הבוט
             </p>
           </HeroEnter>
           <HeroEnter delay={0.2}>
