@@ -2,8 +2,8 @@ import { ogContentType, ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = ogContentType;
-export const alt = "בוטיפון: מרכזייה ו-CRM במערכת אחת, עם בוט טלפוני AI שעונה לכל שיחה";
+export const alt = "בוטיפון: מרכזייה ו-CRM עם AI שחי בפנים";
 
 export default function Image() {
-  return ogImage(["מרכזייה ו-CRM במערכת אחת.", "עם בוט טלפוני AI שעונה לכל שיחה."]);
+  return ogImage(["מרכזייה ו-CRM", "עם AI שחי בפנים."]);
 }

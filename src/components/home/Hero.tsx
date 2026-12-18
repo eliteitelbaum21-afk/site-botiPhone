@@ -31,13 +31,13 @@ export default function Hero() {
           <HeroEnter>
             <p className="eyebrow mb-4">מרכזייה לעסק · CRM · בוט טלפוני AI</p>
             <h1 className="text-[2.1rem] min-[400px]:text-[2.3rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-black tracking-tight">
-              מרכזייה ו-CRM במערכת אחת. <br className="hidden sm:block" />
-              <span className="text-gradient">עם בוט טלפוני AI שעונה לכל שיחה.</span>
+              מרכזייה ו-CRM <br className="hidden sm:block" />
+              <span className="text-gradient">עם AI שחי בפנים.</span>
             </h1>
           </HeroEnter>
           <HeroEnter delay={0.08}>
             <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-lg">
-              בוטיפון עונה לטלפון של העסק, מתעד כל שיחה בכרטיס הלקוח ומחזיר את מי שעוד לא סגר. בעברית, עם המספר שכבר יש לכם.
+              הוא חי בטלפונים, בלידים, בשיחות הנכנסות והיוצאות ובקמפיינים. בוט טלפוני AI שעונה, ממלא את כרטיס הלקוח, חוזר ללידים וקובע פגישות.
             </p>
           </HeroEnter>
           <HeroEnter delay={0.14}>
