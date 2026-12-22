@@ -26,9 +26,9 @@ import StepsRail from "@/components/blocks/StepsRail";
 import SectionHead from "@/components/blocks/SectionHead";
 import { absoluteUrl, site, withBrand } from "@/lib/site";
 
-const TITLE = "בוט טלפוני AI בעברית לעסק: עונה וקובע תורים";
+const TITLE = "בוט AI לעסק: בוט טלפוני שעונה בעברית וקובע תורים";
 const DESCRIPTION =
-  "בוט טלפוני AI (בוט קולי) שעונה לטלפון של העסק בעברית, קובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
+  "בוט AI לעסק שעונה לטלפון בעברית: בוט קולי שקובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -124,9 +124,9 @@ const moreReading = [
 
 const faq = [
   {
-    question: "מה זה בוט טלפוני AI?",
+    question: "מה זה בוט AI לעסק?",
     answer:
-      "בוט טלפוני AI הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה בדיבור חופשי ומבצע פעולות: קובע תור, פותח ליד או מעביר לנציג. בשונה ממענה קולי רגיל, המתקשר לא לוחץ על מקשים, הוא פשוט מדבר.",
+      "בוט AI לעסק (נקרא גם בוט טלפוני, בוט קולי או סוכן קולי) הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה בדיבור חופשי ומבצע פעולות: קובע תור, פותח ליד או מעביר לנציג. בשונה ממענה קולי רגיל, המתקשר לא לוחץ על מקשים, הוא פשוט מדבר.",
   },
   {
     question: "הבוט באמת מבין עברית חופשית?",
@@ -159,6 +159,11 @@ const faq = [
       "כן. הבוט מתקשר לרשימת לידים, מנהל שיחה קצרה וקובע פגישות ביומן דרך \"חדרי תיאום\". כך ליד שהשאיר פרטים מקבל שיחה מהר, גם כשאין נציג פנוי.",
   },
   {
+    question: "הבוט עונה גם בוואטסאפ?",
+    answer:
+      "כן. אותו בוט, עם אותן הנחיות, עונה גם להודעות וואטסאפ של העסק. מי שכותב נכנס ל-CRM כליד, כמו מי שמתקשר, ונציג יכול להמשיך את השיחה מכרטיס הלקוח.",
+  },
+  {
     question: "איפה רואים מה נאמר בשיחה?",
     answer:
       "כל שיחה מוקלטת, מתומללת ומסוכמת בכרטיס הלקוח ב-CRM. רואים את התמלול, את הסיכום ואת הפעולה שהבוט ביצע.",
@@ -183,12 +188,12 @@ export default function VoiceBotPage() {
   return (
     <ProductPage
       href="/voice-bot"
-      name="בוט טלפוני AI"
-      serviceType="AI Voice Agent / בוט טלפוני AI / סוכן קולי"
-      badge="סוכן AI טלפוני"
+      name="בוט AI לעסק"
+      serviceType="AI Voice Agent / בוט AI לעסק / בוט טלפוני / סוכן קולי / בוט וואטסאפ"
+      badge="בוט AI לעסק"
       title={
         <>
-          בוט טלפוני AI <span className="text-gradient">שעובד בשבילך</span>
+          בוט AI <span className="text-gradient">שעונה לטלפון בשבילך</span>
         </>
       }
       description="עונה ללקוחות, קובע פגישות ושומר כל ליד. גם כשאתה לא זמין."
@@ -209,15 +214,15 @@ export default function VoiceBotPage() {
           <section className="py-14 sm:py-20 bg-brand-deep">
             <div className="container-site max-w-4xl">
               <Reveal>
-                <h2 className="text-[1.6rem] sm:text-4xl font-extrabold tracking-tight text-white mb-5">מה זה בוט טלפוני AI?</h2>
+                <h2 className="text-[1.6rem] sm:text-4xl font-extrabold tracking-tight text-white mb-5">מה זה בוט AI לעסק?</h2>
                 <p className="text-lg sm:text-xl text-white/85 leading-relaxed">
-                  <strong className="text-white">בוט טלפוני AI</strong> הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה
+                  <strong className="text-white">בוט AI לעסק</strong> הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה
                   בעברית חופשית ומבצע פעולה: קובע תור, פותח ליד או מעביר לנציג אנושי עם סיכום. המתקשר לא לוחץ על
                   מקשים. הוא פשוט מדבר, והבוט מבין.
                 </p>
                 <p className="mt-4 text-base sm:text-lg text-white/65 leading-relaxed">
-                  קוראים לו גם בוט קולי, סוכן AI טלפוני, נציג AI או מזכירה וירטואלית. אצל בוטיפון הוא לא מוצר נפרד: הוא
-                  חי בתוך המרכזייה וה-CRM, רואה את היומן ואת כרטיסי הלקוחות, וכל שיחה שלו נשמרת, מתומללת ומסוכמת.
+                  כשהוא עונה בטלפון קוראים לו גם בוט טלפוני, בוט קולי, סוכן קולי, נציג וירטואלי או מזכירה וירטואלית. אצל בוטיפון הוא לא מוצר נפרד: הוא
+                  חי בתוך המרכזייה וה-CRM, רואה את היומן ואת כרטיסי הלקוחות, וכל שיחה שלו נשמרת, מתומללת ומסוכמת. אותו בוט עונה גם בוואטסאפ: לקוח שכותב לעסק מקבל תשובה מיד, והפנייה נכנסת ל-CRM בדיוק כמו שיחה.
                 </p>
               </Reveal>
             </div>

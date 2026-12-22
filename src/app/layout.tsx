@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Heebo } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,6 +9,9 @@ import ContactModalProvider from "@/components/ContactModalProvider";
 import JsonLd from "@/components/JsonLd";
 import ChatWidget from "@/components/ChatWidget";
 import { site, withBrand } from "@/lib/site";
+
+// Google Analytics 4 (property botiphone.com, linked to Google Ads 181-886-7088)
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-3BWMDSFXSX";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],
@@ -94,6 +98,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FloatingCta />
           <ChatWidget />
         </ContactModalProvider>
+        {GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
