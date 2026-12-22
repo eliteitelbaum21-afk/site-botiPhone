@@ -13,6 +13,8 @@ import FeatureGrid from "./blocks/FeatureGrid";
 import StepsRail from "./blocks/StepsRail";
 import SectionHead from "./blocks/SectionHead";
 import { useCasesFor } from "@/lib/examples";
+import { demosFor } from "@/lib/demos";
+import DemoSection from "./DemoSection";
 import { productArticles, relatedProducts } from "@/lib/products";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -65,6 +67,8 @@ interface ProductPageProps {
  */
 export default function ProductPage(props: ProductPageProps) {
   const example = useCasesFor(props.href)[0];
+  /** niche pages render their own DemoSection after the intro */
+  const hasDemo = !props.href.startsWith("/voice-bot") && demosFor(props.href).length > 0;
   const related = relatedProducts(props.href);
 
   const serviceJsonLd = {
@@ -150,7 +154,17 @@ export default function ProductPage(props: ProductPageProps) {
 
       {props.children}
 
-      {example && (
+      {hasDemo && (
+        <DemoSection
+          page={props.href}
+          id="demo"
+          className="bg-brand-dark"
+          title="ככה זה נשמע אצל עסק כמו שלכם"
+          more={["ivr-menu", "cloud-pbx-ring", "call-center-queue", "call-recording-summary", "after-hours-voicemail", "realestate-viewing"]}
+        />
+      )}
+
+      {example && !hasDemo && (
         <section className="section-pad bg-brand-dark">
           <div className="container-site">
             <Reveal>

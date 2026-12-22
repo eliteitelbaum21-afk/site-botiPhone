@@ -61,6 +61,9 @@ export interface NicheConfig {
   contactText: string;
   ctaTitle: string;
   ctaSubtitle: string;
+  /** demo section heading + more demos (ids) after this niche's own call */
+  demoTitle?: string;
+  demoMore?: string[];
 }
 
 function CallCard({ call }: { call: NicheConfig["call"] }) {
@@ -170,7 +173,7 @@ export default function NicheLanding({ c }: { c: NicheConfig }) {
             </div>
           </section>
 
-          <DemoSection page={c.href} id="demo" />
+          <DemoSection page={c.href} id="demo" title={c.demoTitle} more={c.demoMore ?? ["after-hours-service", "recorded-voice"]} />
 
           <section className="section-pad bg-brand-dark">
             <div className="container-site">

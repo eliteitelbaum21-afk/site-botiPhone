@@ -172,7 +172,7 @@ export default function CampaignsPage() {
       </section>
 
       {/* 6. Demo (hidden until a recording exists) */}
-      <DemoSection page="/campaigns" id="demo" />
+      <DemoSection page="/campaigns" id="demo" title="תשמעו את הבוט מתקשר" more={["realestate-viewing"]} />
       <VideoSection page="/campaigns" />
 
       {/* 7. FAQ */}
