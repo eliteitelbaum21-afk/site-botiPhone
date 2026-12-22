@@ -1,50 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { site } from "@/lib/site";
+import { CHAT_SYSTEM_PROMPT } from "@/lib/chatPrompt";
 import { LeadDeliveryError, processLead, type LeadIntent } from "@/lib/leads";
 
 export const dynamic = "force-dynamic";
 
-const SYSTEM_PROMPT = `אתה נציג שירות לקוחות אדיב ומקצועי של בוטיפון — חברה ישראלית המספקת מרכזייה עסקית חכמה עם AI מובנה.
-
-## השירותים שאנחנו מציעים:
-
-### 1. מרכזייה בענן מתקדמת
-- שלוחות, תפריטי ניתוב, תורי המתנה וניהול נציגים מתקדם
-- הקלטות, תמלול וסיכום שיחה אוטומטי למייל
-- AI שמנתח שיחות עם ההקשר מהשיחות הקודמות של הלקוח
-- שליטה מלאה מהממשק: נציגים ושלוחות בלחיצת כפתור
-- טלפון, טלפון בדפדפן, נייד ואפליקציה
-
-### 2. סוכני AI טלפוניים (Inbound)
-- עונים לשיחות נכנסות 24/6
-- מבינים שפה טבעית ודיבור חופשי בעברית
-- קובעים פגישות, מספקים מידע, מנתבים לנציג כשצריך
-- בשליטה מלאה של העסק
-- אפשר גם מצב "משפטים מוקלטים בלבד": ה-AI רק מבין, וכל מה שהלקוח שומע הוקלט מראש בקול אמיתי
-
-### 3. CRM ולידים (חלק מהמרכזייה)
-- כרטיס לקוח קופץ לנציג בשיחה נכנסת, עם סיכום AI של כל ההיסטוריה
-- כל שיחה נרשמת בכרטיס לבד: הקלטה, תמלול וסיכום. ה-AI ממלא שדות מתוך השיחה
-- "היום שלי": שיחות שלא נענו ומשימות לפי סדר עדיפות, ולכל עסקה צעד הבא
-- חדרי תיאום: הבוט מתקשר להרבה אנשים ומתאם פגישות ביומן
-- קמפיין בוט ישר מתוך תצוגה ב-CRM, דוחות ומשפך לידים
-
-### 4. קמפיין שיחות אוטומטי (Outbound)
-- מחייג לאלפי לידים במקביל
-- בוט AI מסנן ומעביר לידים חמים לנציג
-- ניהול לידים, CRM, סטטיסטיקות ודוחות — הכל באותו ממשק
-
-## פרטי קשר
-- טלפון: ${site.phone}
-- אימייל: ${site.email}
-- WhatsApp: ${site.phoneIntl}
-
-## הנחיות
-- ענה בעברית, קצר וברור (2–4 משפטים)
-- אין מחירון באתר. אם שואלים על מחיר, אל תנקוב בסכום ואל תמציא מספר. אמור שניסיון והתאמה לעסק נעשים בשיחה עם נציג, ואפשר להשאיר שם וטלפון או להתקשר ל-${site.phone}
-- אין דמו עצמאי ואין מספר לחיוג לדוגמה. הניסיון הוא שיחה עם נציג
-- אם המשתמש רוצה שיחזרו אליו / ליצור קשר — בקש שם מלא ומספר טלפון, ואז השתמש בכלי capture_lead`;
+const SYSTEM_PROMPT = CHAT_SYSTEM_PROMPT;
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -116,9 +78,13 @@ export async function POST(request: NextRequest) {
       content: String(m.content ?? "").slice(0, 2000),
     }));
 
+  const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+  // gpt-5 / o-series reject max_tokens and a custom temperature.
+  const isReasoningModel = /^(gpt-5|o\d)/i.test(model);
+
   try {
     const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+      model,
       messages: [{ role: "system", content: SYSTEM_PROMPT }, ...sanitized],
       tools: [
         {
@@ -146,8 +112,9 @@ export async function POST(request: NextRequest) {
         },
       ],
       tool_choice: "auto",
-      max_tokens: 500,
-      temperature: 0.7,
+      ...(isReasoningModel
+        ? { max_completion_tokens: 2000 }
+        : { max_tokens: 500, temperature: 0.7 }),
     });
 
     const choice = completion.choices[0];
@@ -208,7 +175,11 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ reply });
   } catch (err) {
-    console.error("Chat API error:", err);
+    const e = err as { status?: number; code?: string; message?: string };
+    console.error(
+      `Chat API error (model=${model}, status=${e?.status ?? "?"}, code=${e?.code ?? "?"}):`,
+      e?.message ?? err
+    );
     return NextResponse.json(
       { error: "שגיאה זמנית. נסו שוב או התקשרו: " + site.phone },
       { status: 500 }
