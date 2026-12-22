@@ -24,7 +24,7 @@ import DemoSection from "@/components/DemoSection";
 import Reveal from "@/components/Reveal";
 import StepsRail from "@/components/blocks/StepsRail";
 import SectionHead from "@/components/blocks/SectionHead";
-import { absoluteUrl, withBrand } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
 
 const TITLE = "בוט טלפוני AI בעברית לעסק: עונה וקובע תורים";
 const DESCRIPTION =
@@ -196,6 +196,14 @@ export default function VoiceBotPage() {
       points={["מבין עברית חופשית", "קובע תורים ביומן", "פותח ליד ב-CRM", "גם בקול אנושי מוקלט"]}
       visual={<VoiceBotCharacter />}
       bareVisual
+      heroExtraAction={
+        <p className="basis-full text-sm sm:text-[15px] text-white/70">
+          התקשרו עכשיו ודברו עם הבוט:{" "}
+          <a href={`tel:${site.phoneIntl}`} dir="ltr" className="font-bold text-brand-accent hover:text-white transition-colors">
+            {site.demoPhone || site.phone}
+          </a>
+        </p>
+      }
       afterHero={
         <>
           <section className="py-14 sm:py-20 bg-brand-deep">

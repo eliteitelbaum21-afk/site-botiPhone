@@ -28,6 +28,9 @@ export default function Footer() {
               <img src="/brand/botiphone-logo-white.svg" alt="botiPhone" width={183} height={32} className="h-8 w-auto" />
             </Link>
             <p className="text-white/70 max-w-sm leading-relaxed font-semibold">הטלפון, הלקוחות והבוט. מערכת אחת.</p>
+            <Link href="/about" className="mt-4 inline-block text-brand-accent hover:text-white transition-colors font-medium">
+              מי אנחנו: החזון שלנו ←
+            </Link>
           </div>
 
           <nav aria-label="שירותים">

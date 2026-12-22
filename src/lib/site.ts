@@ -11,11 +11,11 @@ export const site = {
   phone: "03-930-6454",
   phoneIntl: "+97239306454",
   whatsapp: "97239306454",
-  email: "eli@botiphone.com",
+  email: "system@botiphone.com",
   address: "תל אביב, ישראל",
   appUrl: "https://pbx.botiphone.com/",
-  /** TODO: לאשר — a number visitors can call to talk to the bot. Shown next to the demo player when set. */
-  demoPhone: "" as string,
+  /** A number visitors can call to talk to the bot (the business line is answered by the AI bot). Shown next to the demo player when set. */
+  demoPhone: "03-930-6454" as string,
 } as const;
 
 /** Full <title> / og:title: "<page title> | בוטיפון". The root layout template adds the same suffix to plain string titles. */
