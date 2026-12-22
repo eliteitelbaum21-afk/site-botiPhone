@@ -1,8 +1,7 @@
 import { ArrowLeft, Check } from "lucide-react";
 import CtaButton from "@/components/CtaButton";
 import HeroEnter from "@/components/HeroEnter";
-import Reveal from "@/components/Reveal";
-import CallScene from "@/components/crm/CallScene";
+import UnifiedSystemScene from "@/components/home/UnifiedSystemScene";
 import { demosFor } from "@/lib/demos";
 import { site } from "@/lib/site";
 
@@ -13,10 +12,9 @@ const promises = [
 ];
 
 /**
- * Home hero. Desktop (RTL): text on the right, CallScene on the left.
- * Mobile: eyebrow, H1, one line, promises, two CTAs + phone line, then CallScene full width.
+ * Home hero. Desktop (RTL): text on the right, UnifiedSystemScene (all tools uniting around the AI core) on the left.
+ * Mobile: the animation first, then eyebrow, H1, one line, two CTAs + phone line, promises.
  * The text column uses HeroEnter (CSS only, never transparent) so the H1 is the LCP without waiting for JS.
- * (The default CallScene size is used: in `compact` the card's next-step row is clipped.)
  */
 export default function Hero() {
   const hasDemo = demosFor("/").length > 0;
@@ -73,12 +71,12 @@ export default function Hero() {
           </HeroEnter>
         </div>
 
-        <Reveal delay={0.1} y={24} className="min-w-0">
-          <div className="relative">
-            <div className="absolute -inset-y-10 inset-x-0 bg-brand-primary/10 blur-3xl rounded-full pointer-events-none" />
-            <CallScene />
+        <div className="min-w-0 order-first lg:order-none">
+          <div className="relative mx-auto max-w-[290px] sm:max-w-[360px] lg:max-w-[440px]">
+            <div className="absolute inset-10 bg-brand-primary/10 blur-3xl rounded-full pointer-events-none" />
+            <UnifiedSystemScene />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
