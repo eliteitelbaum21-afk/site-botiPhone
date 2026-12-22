@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const CHAT_TOGGLE_EVENT = "botiphone:chat-toggle";
 
-const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("היי, אשמח לשמוע על המרכזייה והמערכת של BotiPhone")}`;
+const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("היי, אשמח לשמוע על המרכזייה והמערכת של בוטיפון")}`;
 
 /**
  * Desktop: call + WhatsApp in the bottom-left corner (the chat launcher sits bottom-right).

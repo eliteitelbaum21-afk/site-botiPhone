@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeft, Check, Phone } from "lucide-react";
 import CtaButton from "./CtaButton";
+import HeroEnter from "./HeroEnter";
 import Reveal from "./Reveal";
 import { site } from "@/lib/site";
 
@@ -44,16 +45,16 @@ export default function ServiceHero({
         <div className={visual ? "grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center" : "max-w-3xl mx-auto text-center"}>
           <div className="min-w-0">
             {breadcrumb}
-            <Reveal>
+            <HeroEnter>
               <p className="eyebrow mb-5">{badge}</p>
-            </Reveal>
-            <Reveal delay={0.05}>
+            </HeroEnter>
+            <HeroEnter delay={0.05}>
               <h1 className="text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-5">{title}</h1>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </HeroEnter>
+            <HeroEnter delay={0.1}>
               <p className={`text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mb-8 ${visual ? "" : "mx-auto"}`}>{description}</p>
-            </Reveal>
-            <Reveal delay={0.15}>
+            </HeroEnter>
+            <HeroEnter delay={0.15}>
               <div className={`flex flex-wrap gap-3 ${visual ? "" : "justify-center"}`}>
                 <CtaButton variant="primary" intent="demo" source={source} className="w-full sm:w-auto">
                   קבעו הדגמה <ArrowLeft className="w-5 h-5" />
@@ -64,9 +65,9 @@ export default function ServiceHero({
                 </a>
                 {extraAction}
               </div>
-            </Reveal>
+            </HeroEnter>
             {points && points.length > 0 && (
-              <Reveal delay={0.2}>
+              <HeroEnter delay={0.2}>
                 <ul className={`mt-7 grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-lg text-[13px] min-[380px]:text-sm sm:text-[15px] text-white/80 ${visual ? "" : "mx-auto text-right"}`}>
                   {points.map((p) => (
                     <li key={p} className="flex items-start gap-2 min-w-0 leading-snug">
@@ -77,7 +78,7 @@ export default function ServiceHero({
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </HeroEnter>
             )}
           </div>
           {visual && (

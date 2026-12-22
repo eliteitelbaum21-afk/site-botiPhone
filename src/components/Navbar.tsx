@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, ChevronDown, LogIn, Menu, Phone, X } from "lucide-react";
 import { useContactModal } from "./ContactModalProvider";
 import { site } from "@/lib/site";
-import { productGroups, productsIn, products } from "@/lib/products";
+import { industries, productGroups, productsIn, products } from "@/lib/products";
 
 const navLinks = [
   { href: "/crm", label: "CRM" },
   { href: "/campaigns", label: "קמפיינים" },
   { href: "/blog", label: "מרכז ידע" },
+  { href: "/about", label: "מי אנחנו" },
 ];
 
 export default function Navbar() {
@@ -20,7 +21,8 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const { openModal } = useContactModal();
   const pathname = usePathname();
-  const productActive = products.some((p) => p.href === pathname && !navLinks.some((l) => l.href === p.href));
+  const productActive =
+    products.some((p) => p.href === pathname && !navLinks.some((l) => l.href === p.href)) || industries.some((n) => n.href === pathname);
 
   useEffect(() => {
     setIsOpen(false);
@@ -55,9 +57,9 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 h-20 bg-brand-dark/80 backdrop-blur-xl border-b border-white/10">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center shrink-0" aria-label="BotiPhone — דף הבית">
+          <Link href="/" className="flex items-center shrink-0" aria-label="בוטיפון, דף הבית">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/botiphone-logo-white.svg" alt="BotiPhone" width={211} height={37} className="h-9 w-auto" />
+            <img src="/brand/botiphone-logo-white.svg" alt="botiPhone" width={211} height={37} className="h-9 w-auto" />
           </Link>
 
           {/* Desktop */}
@@ -86,6 +88,20 @@ export default function Navbar() {
                             <div className="text-xs text-white/55">{p.short}</div>
                           </Link>
                         ))}
+                        {g.id === "bot" && (
+                          <div className="mt-3 pt-3 border-t border-white/10">
+                            <div className="text-xs font-semibold tracking-[0.14em] text-brand-accent px-3 mb-1">לפי ענף</div>
+                            {industries.map((n) => (
+                              <Link
+                                key={n.href}
+                                href={n.href}
+                                className={`block rounded-xl px-3 py-1.5 text-sm font-semibold hover:bg-white/5 transition-colors ${pathname === n.href ? "text-brand-accent" : "text-white/85"}`}
+                              >
+                                {n.label}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -136,7 +152,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-[9999] bg-brand-deep flex flex-col" role="dialog" aria-modal="true" aria-label="תפריט">
           <div className="h-20 shrink-0 border-b border-white/10 flex items-center justify-between px-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/botiphone-logo-white.svg" alt="BotiPhone" width={183} height={32} className="h-8 w-auto" />
+            <img src="/brand/botiphone-logo-white.svg" alt="botiPhone" width={183} height={32} className="h-8 w-auto" />
             <button
               onClick={() => setIsOpen(false)}
               aria-label="סגירת תפריט"
@@ -169,9 +185,14 @@ export default function Navbar() {
                 ))}
               </div>
             ))}
+            <div className="text-xs font-semibold tracking-[0.14em] text-brand-accent mb-1 mt-4 px-3">לפי ענף</div>
+            {industries.map((n) => (
+              <MobileLink key={n.href} href={n.href} active={pathname === n.href} label={n.label} />
+            ))}
             <div className="h-px bg-white/10 my-4" />
             <MobileLink href="/examples" active={pathname === "/examples"} label="לפי סוג עסק" />
             <MobileLink href="/blog" active={pathname.startsWith("/blog")} label="מרכז ידע" />
+            <MobileLink href="/about" active={pathname === "/about"} label="מי אנחנו" />
             <a href={site.appUrl} className="flex items-center gap-3 py-3.5 px-3 text-lg font-semibold text-gray-300">
               <LogIn size={20} />
               כניסה למערכת

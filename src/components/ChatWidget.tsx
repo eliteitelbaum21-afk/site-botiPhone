@@ -12,7 +12,7 @@ interface Message {
 
 const GREETING: Message = {
   role: "assistant",
-  content: "היי! 👋 אני הסוכן החכם של BotiPhone.\nאשמח לענות על שאלות על הבוט הטלפוני, הקמפיינים, או המרכזיה בענן.\nאיך אוכל לעזור?",
+  content: "היי! 👋 אני הסוכן החכם של בוטיפון.\nאשמח לענות על שאלות על הבוט הטלפוני, הקמפיינים, או המרכזיה בענן.\nאיך אוכל לעזור?",
 };
 
 export default function ChatWidget() {
@@ -132,7 +132,7 @@ export default function ChatWidget() {
               <Bot className="w-4 h-4 text-white" />
             </div>
             <div>
-              <p className="text-white font-semibold text-sm leading-tight">BotiPhone</p>
+              <p className="text-white font-semibold text-sm leading-tight">בוטיפון</p>
               <p className="text-white/70 text-xs">סוכן AI • עונה מיד</p>
             </div>
           </div>

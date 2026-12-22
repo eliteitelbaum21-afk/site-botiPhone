@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import HeroEnter from "@/components/HeroEnter";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { buildContactContext } from "@/lib/contact-context";
-import { absoluteUrl, site } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
+
+const TITLE = "צור קשר וקביעת הדגמה: 03-930-6454";
+const DESCRIPTION =
+  "קבעו הדגמה של 15 דקות או דברו איתנו: טלפון 03-930-6454, וואטסאפ או טופס קצר. חוזרים אליכם ביום העבודה הקרוב.";
 
 export const metadata: Metadata = {
-  title: "צור קשר — BotiPhone",
-  description:
-    "השאירו פרטים ונחזור אליכם ביום העבודה הקרוב בנוגע למרכזייה, ה-CRM ועובד ה-AI של BotiPhone.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "צור קשר | BotiPhone",
-    description: "השאירו פרטים ונציג יחזור אליכם בנוגע למרכזייה העסקית והמערכת של BotiPhone.",
-    url: absoluteUrl("/contact"),
-  },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/contact") },
 };
 
 const contactPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  name: `צור קשר — ${site.name}`,
+  name: withBrand("צור קשר"),
   url: absoluteUrl("/contact"),
 };
 
@@ -35,16 +35,16 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <div>
-              <Reveal>
+              <HeroEnter>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight">
                   בואו <span className="text-gradient">נדבר</span>
                 </h1>
-              </Reveal>
-              <Reveal delay={0.1}>
+              </HeroEnter>
+              <HeroEnter delay={0.1}>
                 <p className="text-lg md:text-xl text-gray-400 mb-10 leading-relaxed">
                   השאירו פרטים ונחזור אליכם ביום העבודה הקרוב.
                 </p>
-              </Reveal>
+              </HeroEnter>
 
               <div className="space-y-6">
                 {[

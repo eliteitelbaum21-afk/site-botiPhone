@@ -6,8 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import RichText from "@/components/RichText";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
-import { getAllPosts, getPostBySlug, type ContentBlock } from "@/lib/blog";
-import { absoluteUrl, site } from "@/lib/site";
+import { getAllPosts, getPostBySlug, getRelatedPosts, type ContentBlock } from "@/lib/blog";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
+      title: withBrand(post.title),
       description: post.description,
       url: absoluteUrl(`/blog/${post.slug}`),
       publishedTime: post.date,
@@ -119,8 +119,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const allPosts = getAllPosts();
-  const related = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const related = getRelatedPosts(post.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",

@@ -24,17 +24,17 @@ import DemoSection from "@/components/DemoSection";
 import Reveal from "@/components/Reveal";
 import StepsRail from "@/components/blocks/StepsRail";
 import SectionHead from "@/components/blocks/SectionHead";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, site, withBrand } from "@/lib/site";
 
-const TITLE = "בוט טלפוני AI בעברית לעסק: סוכן קולי שקובע תורים";
+const TITLE = "בוט טלפוני AI בעברית לעסק: עונה וקובע תורים";
 const DESCRIPTION =
-  "בוט טלפוני AI שעונה לטלפון של העסק בעברית, מבין דיבור חופשי, קובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו לשיחות לדוגמה.";
+  "בוט טלפוני AI (בוט קולי) שעונה לטלפון של העסק בעברית, קובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${TITLE} | בוטיפון` },
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/voice-bot" },
-  openGraph: { title: `${TITLE} | בוטיפון`, description: DESCRIPTION, url: absoluteUrl("/voice-bot") },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl("/voice-bot") },
 };
 
 const capabilities = [
@@ -196,6 +196,14 @@ export default function VoiceBotPage() {
       points={["מבין עברית חופשית", "קובע תורים ביומן", "פותח ליד ב-CRM", "גם בקול אנושי מוקלט"]}
       visual={<VoiceBotCharacter />}
       bareVisual
+      heroExtraAction={
+        <p className="basis-full text-sm sm:text-[15px] text-white/70">
+          התקשרו עכשיו ודברו עם הבוט:{" "}
+          <a href={`tel:${site.phoneIntl}`} dir="ltr" className="font-bold text-brand-accent hover:text-white transition-colors">
+            {site.demoPhone || site.phone}
+          </a>
+        </p>
+      }
       afterHero={
         <>
           <section className="py-14 sm:py-20 bg-brand-deep">

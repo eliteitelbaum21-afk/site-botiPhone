@@ -13,18 +13,18 @@ import {
   UsersRound,
 } from "lucide-react";
 import NicheLanding, { type NicheConfig } from "@/components/niche/NicheLanding";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, withBrand } from "@/lib/site";
 
 const HREF = "/voice-bot/clinic";
-const TITLE = "בוט לקביעת תורים למרפאה וקליניקה: מזכירה AI בטלפון";
+const TITLE = "קביעת תורים אוטומטית למרפאה: בוט טלפוני AI";
 const DESCRIPTION =
-  "בוט לקביעת תורים למרפאה וקליניקה: עונה לטלפון בעברית, מציע מועדים פנויים, קובע תור ביומן ומעדכן את כרטיס המטופל. מעביר למזכירה עם סיכום כשצריך.";
+  "קביעת תורים אוטומטית בטלפון למרפאה ולקליניקה: בוט AI עונה בעברית, מציע מועדים פנויים, קובע תור ביומן ומעביר למזכירה עם סיכום כשצריך.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: HREF },
-  openGraph: { title: `${TITLE} | BotiPhone`, description: DESCRIPTION, url: absoluteUrl(HREF) },
+  openGraph: { title: withBrand(TITLE), description: DESCRIPTION, url: absoluteUrl(HREF) },
 };
 
 const config: NicheConfig = {
