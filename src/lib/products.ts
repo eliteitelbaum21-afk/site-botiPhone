@@ -28,6 +28,7 @@ export const products: ProductLink[] = [
   { href: "/voice-bot", label: "בוט טלפוני AI", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
   { href: "/whatsapp-bot", label: "בוט לוואטסאפ", short: "עונה בוואטסאפ, קובע ופותח ליד", group: "bot" },
   { href: "/ai-assistant", label: "עוזר אישי AI", short: "מתאם, מחייג ומזכיר, בוואטסאפ ובטלפון", group: "bot" },
+  { href: "/appointments", label: "זימון תורים ויומן", short: "הבוט קובע, מזיז ומזכיר", group: "bot" },
   { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
 ];
 
