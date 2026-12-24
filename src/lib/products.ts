@@ -36,6 +36,7 @@ export const products: ProductLink[] = [
   { href: "/ai-assistant", label: "עוזר אישי AI", short: "מתאם, מחייג ומזכיר, בוואטסאפ ובטלפון", group: "bot" },
   { href: "/appointments", label: "זימון תורים ויומן", short: "הבוט קובע, מזיז ומזכיר", group: "bot" },
   { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
+  { href: "/business-automation", label: "אוטומציה לעסקים", short: "שיחות, לידים ומשימות שקורים לבד", group: "bot" },
 ];
 
 /** Niche landing pages of the voice bot: navbar "לפי ענף" group and the footer column. */
