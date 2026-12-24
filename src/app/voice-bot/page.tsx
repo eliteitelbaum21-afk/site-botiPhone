@@ -26,9 +26,9 @@ import StepsRail from "@/components/blocks/StepsRail";
 import SectionHead from "@/components/blocks/SectionHead";
 import { absoluteUrl, site, withBrand } from "@/lib/site";
 
-const TITLE = "בוט AI לעסק: בוט טלפוני שעונה בעברית וקובע תורים";
+const TITLE = "מענה טלפוני AI לעסק: בוט שעונה לשיחות, קובע פגישות ומעדכן CRM";
 const DESCRIPTION =
-  "בוט AI לעסק שעונה לטלפון בעברית: בוט קולי שקובע תורים ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
+  "מענה טלפוני לעסק עם AI: בוט שעונה לשיחות של העסק בעברית, קובע פגישות ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. האזינו ל-10 שיחות לדוגמה.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -129,6 +129,11 @@ const faq = [
       "בוט AI לעסק (נקרא גם בוט טלפוני, בוט קולי או סוכן קולי) הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה בדיבור חופשי ומבצע פעולות: קובע תור, פותח ליד או מעביר לנציג. בשונה ממענה קולי רגיל, המתקשר לא לוחץ על מקשים, הוא פשוט מדבר.",
   },
   {
+    question: "מה ההבדל בין בוט טלפוני ל-ChatGPT?",
+    answer:
+      "ChatGPT, Gemini ו-Claude הם צ'אטים כלליים שאתם כותבים להם בעצמכם. בוט טלפוני עונה לשיחות של העסק שלכם: הוא מדבר עם הלקוחות בטלפון, בקול ובעברית, ומחובר למערכות של העסק. הוא קובע פגישות ביומן, פותח ליד ב-CRM ומעביר לנציג עם סיכום. מאחורי הקלעים הוא עובד עם מודלי AI מאותו סוג, אבל התפקיד שלו הוא לטפל בלקוחות של העסק.",
+  },
+  {
     question: "הבוט באמת מבין עברית חופשית?",
     answer:
       "כן. הבוט משלב זיהוי דיבור בעברית עם מודל AI שמבין מה המתקשר רוצה, גם כשהוא מנסח את זה בדרך משלו, ומחליט לאן להמשיך בשיחה.",
@@ -214,9 +219,9 @@ export default function VoiceBotPage() {
           <section className="py-14 sm:py-20 bg-brand-deep">
             <div className="container-site max-w-4xl">
               <Reveal>
-                <h2 className="text-[1.6rem] sm:text-4xl font-extrabold tracking-tight text-white mb-5">מה זה בוט AI לעסק?</h2>
+                <h2 className="text-[1.6rem] sm:text-4xl font-extrabold tracking-tight text-white mb-5">בוט AI לעסק: מענה טלפוני שעונה לשיחות של העסק</h2>
                 <p className="text-lg sm:text-xl text-white/85 leading-relaxed">
-                  <strong className="text-white">בוט AI לעסק</strong> הוא נציג דיגיטלי שעונה לטלפון של העסק, מנהל שיחה
+                  <strong className="text-white">בוט AI לעסק</strong> הוא מענה טלפוני לעסק שעובד עם AI: נציג דיגיטלי שעונה לשיחות של העסק, מנהל שיחה
                   בעברית חופשית ומבצע פעולה: קובע תור, פותח ליד או מעביר לנציג אנושי עם סיכום. המתקשר לא לוחץ על
                   מקשים. הוא פשוט מדבר, והבוט מבין.
                 </p>
