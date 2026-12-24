@@ -27,6 +27,7 @@ export const products: ProductLink[] = [
   { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
   { href: "/call-transcription", label: "תמלול שיחות", short: "כל שיחה הופכת לטקסט וסיכום", group: "phone" },
+  { href: "/office-phones", label: "טלפונים למשרד", short: "טלפון IP שמגיע מוגדר", group: "phone" },
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן עם אותו מספר", group: "phone" },
   { href: "/ai-agents", label: "סוכני AI לעסק", short: "כל הסוכנים במערכת אחת", group: "bot" },
   { href: "/voice-bot", label: "בוט טלפוני AI", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
