@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/ai-assistant"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/appointments"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/ai-secretary"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/ai-agents"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/campaigns"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.6 },
