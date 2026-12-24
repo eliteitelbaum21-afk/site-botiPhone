@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/cloud-pbx"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/virtual-number"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/ivr"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/call-center"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/call-recording"), changeFrequency: "monthly", priority: 0.9 },

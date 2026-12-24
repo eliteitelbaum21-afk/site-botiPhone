@@ -22,6 +22,7 @@ export const products: ProductLink[] = [
   { href: "/crm", label: "CRM ולידים", short: "כרטיס שממלא את עצמו מהשיחות", group: "customers" },
   { href: "/leads", label: "ניהול לידים", short: "כל ליד מקבל מענה תוך דקה", group: "customers" },
   { href: "/cloud-pbx", label: "מרכזיה בענן", short: "שלוחות, נציגים והמספר שלכם", group: "phone" },
+  { href: "/virtual-number", label: "מספר וירטואלי", short: "מספר לעסק שעונה מכל מקום", group: "phone" },
   { href: "/ivr", label: "IVR ומענה קולי", short: "\"לשירות הקש 1\" וניתוב לפי שעות", group: "phone" },
   { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
