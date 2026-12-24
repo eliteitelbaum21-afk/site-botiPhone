@@ -26,6 +26,7 @@ export const products: ProductLink[] = [
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן עם אותו מספר", group: "phone" },
   { href: "/voice-bot", label: "בוט טלפוני AI", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
+  { href: "/whatsapp-bot", label: "בוט לוואטסאפ", short: "עונה בוואטסאפ, קובע ופותח ליד", group: "bot" },
   { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
 ];
 
