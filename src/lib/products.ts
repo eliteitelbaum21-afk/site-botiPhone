@@ -20,15 +20,23 @@ export const productGroups: { id: ProductGroup; label: string }[] = [
 
 export const products: ProductLink[] = [
   { href: "/crm", label: "CRM ולידים", short: "כרטיס שממלא את עצמו מהשיחות", group: "customers" },
+  { href: "/leads", label: "ניהול לידים", short: "כל ליד מקבל מענה תוך דקה", group: "customers" },
   { href: "/cloud-pbx", label: "מרכזיה בענן", short: "שלוחות, נציגים והמספר שלכם", group: "phone" },
+  { href: "/virtual-number", label: "מספר וירטואלי", short: "מספר לעסק שעונה מכל מקום", group: "phone" },
   { href: "/ivr", label: "IVR ומענה קולי", short: "\"לשירות הקש 1\" וניתוב לפי שעות", group: "phone" },
   { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
+  { href: "/call-transcription", label: "תמלול שיחות", short: "כל שיחה הופכת לטקסט וסיכום", group: "phone" },
+  { href: "/office-phones", label: "טלפונים למשרד", short: "טלפון IP שמגיע מוגדר", group: "phone" },
   { href: "/pbx-migration", label: "מעבר ממרכזייה ישנה", short: "עוברים לענן עם אותו מספר", group: "phone" },
+  { href: "/ai-agents", label: "סוכני AI לעסק", short: "כל הסוכנים במערכת אחת", group: "bot" },
   { href: "/voice-bot", label: "בוט טלפוני AI", short: "עונה בעברית, קובע ומעביר לנציג", group: "bot" },
+  { href: "/ai-secretary", label: "מזכירה AI", short: "מענה טלפוני 24/7, הודעות ופגישות", group: "bot" },
   { href: "/whatsapp-bot", label: "בוט לוואטסאפ", short: "עונה בוואטסאפ, קובע ופותח ליד", group: "bot" },
   { href: "/ai-assistant", label: "עוזר אישי AI", short: "מתאם, מחייג ומזכיר, בוואטסאפ ובטלפון", group: "bot" },
+  { href: "/appointments", label: "זימון תורים ויומן", short: "הבוט קובע, מזיז ומזכיר", group: "bot" },
   { href: "/campaigns", label: "קמפיינים וחייגן", short: "הבוט מתקשר לאלפים במקביל", group: "bot" },
+  { href: "/business-automation", label: "אוטומציה לעסקים", short: "שיחות, לידים ומשימות שקורים לבד", group: "bot" },
 ];
 
 /** Niche landing pages of the voice bot: navbar "לפי ענף" group and the footer column. */
