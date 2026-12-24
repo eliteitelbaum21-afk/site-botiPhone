@@ -15,8 +15,8 @@ import { useSceneClock } from "./useSceneClock";
 const END = 40;
 const SLOTS = 5;
 
-type Msg = { who: "bot" | "customer" | "system"; text: string; at: number; typing: number; icon?: "cal" | "crm" | "bell" };
-const MSGS: Msg[] = [
+export type ChatMsg = { who: "bot" | "customer" | "system"; text: string; at: number; typing: number; icon?: "cal" | "crm" | "bell" };
+const MSGS: ChatMsg[] = [
   { who: "customer", text: "היי, אפשר לקבוע פגישת ייעוץ השבוע?", at: 2, typing: 0 },
   { who: "bot", text: "בטח! יש מחר ב-12:00 או ביום ה׳ ב-16:30", at: 5, typing: 1.5 },
   { who: "customer", text: "מחר ב-12 מעולה", at: 9, typing: 0 },
@@ -26,22 +26,41 @@ const MSGS: Msg[] = [
   { who: "system", text: "תזכורת בוואטסאפ מתוזמנת", at: 22, typing: 0, icon: "bell" },
 ];
 
-const FIELDS: { label: string; value: string; at: number }[] = [
+export type ChatField = { label: string; value: string; at: number };
+const FIELDS: ChatField[] = [
   { label: "מקור", value: "וואטסאפ", at: 19 },
   { label: "נושא", value: "פגישת ייעוץ", at: 20 },
   { label: "פגישה", value: "מחר 12:00", at: 21 },
 ];
 
-export default function WhatsAppBotScene() {
+type Props = {
+  msgs?: ChatMsg[];
+  fields?: ChatField[];
+  title?: string;
+  subtitle?: string;
+  cardTitle?: string;
+  cardAt?: number;
+  label?: string;
+};
+
+export default function WhatsAppBotScene({
+  msgs: MSGS_ = MSGS,
+  fields: FIELDS_ = FIELDS,
+  title = "בוט וואטסאפ · סוכן AI",
+  subtitle = "עונה מיד, גם בלילה",
+  cardTitle = "כרטיס לקוח · ליד חדש",
+  cardAt = 18.5,
+  label = "הדגמה: לקוח כותב בוואטסאפ, סוכן ה-AI עונה, קובע פגישה ופותח ליד ב-CRM",
+}: Props = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const t = useSceneClock(END, 250, 24, ref);
 
-  const shown = MSGS.filter((m) => t >= m.at).length;
+  const shown = MSGS_.filter((m) => t >= m.at).length;
   const reset = t <= 1 || t >= 37;
-  const cardOn = t >= 18.5;
+  const cardOn = t >= cardAt;
 
   return (
-    <SceneFrame ref={ref} label="הדגמה: לקוח כותב בוואטסאפ, סוכן ה-AI עונה, קובע פגישה ופותח ליד ב-CRM">
+    <SceneFrame ref={ref} label={label}>
       <div className="absolute inset-0 p-3 sm:p-4 flex flex-col gap-2">
         {/* chat header */}
         <div className="flex h-14 shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-3">
@@ -50,15 +69,15 @@ export default function WhatsAppBotScene() {
             <span className="absolute -bottom-0.5 -left-0.5 h-3.5 w-3.5 rounded-full border-2 border-brand-deep bg-[#25d366]" />
           </span>
           <div className="min-w-0 flex-1">
-            <div className="h-5 truncate text-sm font-bold text-white">בוט וואטסאפ · סוכן AI</div>
-            <div className="h-4 truncate text-[10px] text-gray-400">עונה מיד, גם בלילה</div>
+            <div className="h-5 truncate text-sm font-bold text-white">{title}</div>
+            <div className="h-4 truncate text-[10px] text-gray-400">{subtitle}</div>
           </div>
           <span className="shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-bold text-brand-accent">מחובר</span>
         </div>
 
         {/* conversation: fixed slots */}
         <div className={`relative h-[220px] sm:h-[260px] shrink-0 overflow-hidden transition-opacity duration-500 ${reset ? "opacity-0" : "opacity-100"}`}>
-          {MSGS.map((m, i) => {
+          {MSGS_.map((m, i) => {
             const fromBottom = shown - 1 - i;
             const visible = i < shown && fromBottom < SLOTS;
             const slot = i < shown ? SLOTS - 1 - fromBottom : SLOTS - 1;
@@ -110,13 +129,13 @@ export default function WhatsAppBotScene() {
           }`}
         >
           <div className="flex h-5 items-center justify-between">
-            <span className="text-xs font-bold text-white">כרטיס לקוח · ליד חדש</span>
+            <span className="text-xs font-bold text-white">{cardTitle}</span>
             <span className={`flex items-center gap-1 text-[10px] font-bold text-brand-accent transition-opacity ${cardOn && !reset ? "opacity-100" : "opacity-0"}`}>
               <Check className="h-3 w-3" strokeWidth={3} /> נפתח אוטומטית
             </span>
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
-            {FIELDS.map((f) => {
+            {FIELDS_.map((f) => {
               const on = t >= f.at && !reset;
               return (
                 <div key={f.label} className="h-12 rounded-xl border border-white/10 bg-black/20 px-2 py-1.5">
