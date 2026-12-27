@@ -119,6 +119,10 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.legalName}. כל הזכויות שמורות.
           </p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="hover:text-brand-accent transition-colors">מדיניות פרטיות</Link>
+            <Link href="/data-deletion" className="hover:text-brand-accent transition-colors">מחיקת מידע</Link>
+          </div>
         </div>
       </div>
     </footer>
