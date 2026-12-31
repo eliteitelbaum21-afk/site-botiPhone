@@ -241,7 +241,8 @@ export default function CrmPage() {
                   קבעו הדגמה
                   <ArrowLeft className="w-5 h-5" />
                 </CtaButton>
-                <a href={`tel:${site.phoneIntl}`} className="btn-ghost flex-1 sm:flex-none">
+                <a data-track="hero"
+                  href={`tel:${site.phoneIntl}`} className="btn-ghost flex-1 sm:flex-none">
                   <Phone className="w-5 h-5 text-brand-accent" />
                   <span dir="ltr">{site.phone}</span>
                 </a>

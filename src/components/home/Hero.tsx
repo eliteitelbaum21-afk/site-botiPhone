@@ -51,7 +51,8 @@ export default function Hero() {
             </div>
             <p className="mt-4 text-[13px] sm:text-sm text-white/60">
               רוצים לשמוע? התקשרו ל-
-              <a href={`tel:${site.phoneIntl}`} dir="ltr" className="font-semibold text-white/85 hover:text-brand-accent transition-colors">
+              <a data-track="hero"
+                  href={`tel:${site.phoneIntl}`} dir="ltr" className="font-semibold text-white/85 hover:text-brand-accent transition-colors">
                 {site.demoPhone || site.phone}
               </a>{" "}
               ודברו עם הבוט
