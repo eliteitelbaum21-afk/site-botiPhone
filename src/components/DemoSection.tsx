@@ -71,7 +71,8 @@ export default function DemoSection({ page, id, className = "", title, subtitle,
           <p className="mt-6 text-center text-gray-300">
             או חייגו עכשיו:{" "}
             <a
-              href={`tel:${site.demoPhone.replace(/[^\d+]/g, "")}`}
+              data-track="demo"
+                  href={`tel:${site.demoPhone.replace(/[^\d+]/g, "")}`}
               dir="ltr"
               className="inline-flex items-center gap-1.5 font-bold text-brand-accent hover:text-white transition-colors"
             >

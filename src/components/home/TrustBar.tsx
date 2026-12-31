@@ -11,13 +11,15 @@ export default function TrustBar() {
         <div className="hairline-gold mb-6 sm:mb-8" />
         <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
           <li>
-            <a href={`tel:${site.phoneIntl}`} className={`${chip} hover:text-white transition-colors`}>
+            <a data-track="trust_bar"
+                  href={`tel:${site.phoneIntl}`} className={`${chip} hover:text-white transition-colors`}>
               <Phone className={iconClass} />
               <span dir="ltr" className="font-semibold">{site.phone}</span>
             </a>
           </li>
           <li>
-            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className={`${chip} hover:text-white transition-colors`}>
+            <a data-track="trust_bar"
+                  href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className={`${chip} hover:text-white transition-colors`}>
               <MessageCircle className={iconClass} />
               וואטסאפ
             </a>

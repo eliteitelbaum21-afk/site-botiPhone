@@ -52,7 +52,8 @@ export default function ContactPage() {
                     icon: <Phone className="w-5 h-5 text-brand-accent" />,
                     title: "טלפון",
                     value: (
-                      <a href={`tel:${site.phoneIntl}`} dir="ltr" className="hover:text-brand-accent transition-colors">
+                      <a data-track="contact"
+                  href={`tel:${site.phoneIntl}`} dir="ltr" className="hover:text-brand-accent transition-colors">
                         {site.phone}
                       </a>
                     ),

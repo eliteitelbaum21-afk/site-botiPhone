@@ -304,7 +304,8 @@ export default function AboutPage() {
               <Link href="/contact" className="btn-gold">
                 דברו איתנו <ArrowLeft className="w-5 h-5" />
               </Link>
-              <a href={`tel:${site.phoneIntl}`} className="btn-ghost">
+              <a data-track="cta"
+                  href={`tel:${site.phoneIntl}`} className="btn-ghost">
                 <Phone className="w-5 h-5 text-brand-accent" />
                 <span>
                   התקשרו ודברו עם הבוט: <span dir="ltr">{site.phone}</span>

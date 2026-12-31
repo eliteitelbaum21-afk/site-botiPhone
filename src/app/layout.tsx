@@ -3,6 +3,7 @@ import { Heebo } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import ClickTracker from "@/components/ClickTracker";
 import Footer from "@/components/Footer";
 import FloatingCta from "@/components/FloatingCta";
 import ContactModalProvider from "@/components/ContactModalProvider";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <FloatingCta />
           <ChatWidget />
+          <ClickTracker />
         </ContactModalProvider>
         {GA_ID && (
           <>

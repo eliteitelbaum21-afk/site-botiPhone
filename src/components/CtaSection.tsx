@@ -27,7 +27,8 @@ export default function CtaSection({
             <CtaButton variant="primary" intent="demo" source="cta-section">
               קבעו הדגמה <ArrowLeft className="w-5 h-5" />
             </CtaButton>
-            <a href={`tel:${site.phoneIntl}`} className="btn-ghost">
+            <a data-track="cta"
+                  href={`tel:${site.phoneIntl}`} className="btn-ghost">
               <Phone className="w-5 h-5 text-brand-accent" />
               <span dir="ltr">{site.phone}</span>
             </a>
