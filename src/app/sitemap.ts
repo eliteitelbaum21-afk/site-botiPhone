@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/cloud-pbx"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/virtual-number"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/ivr"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/phone-system"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/call-center"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/call-recording"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/call-transcription"), changeFrequency: "monthly", priority: 0.9 },
