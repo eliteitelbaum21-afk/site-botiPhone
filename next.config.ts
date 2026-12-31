@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/pbx", destination: "/cloud-pbx", permanent: true },
+      { source: "/blog/automatic-call-summaries", destination: "/call-summaries", permanent: true },
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/api-integrations", destination: "/cloud-pbx#api", permanent: true },
       // the IVR-vs-bot article lives on the older URL (cannibalization fix); keep the planned slug working
