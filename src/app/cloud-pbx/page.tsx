@@ -250,6 +250,9 @@ export default function CloudPbxPage() {
           <Link href="/blog/cloud-pbx-guide" className="mt-6 inline-flex items-center gap-2 text-brand-accent hover:text-white transition-colors font-medium">
             למדריך המלא: מרכזיה בענן לעסק <ArrowLeft className="w-4 h-4" />
           </Link>
+          <Link href="/phone-system" className="mt-3 flex w-fit items-center gap-2 text-brand-accent hover:text-white transition-colors font-medium">
+            צריכים זיהוי דיבור בעברית וחיבורי API? למערכת טלפונית חכמה <ArrowLeft className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </ProductPage>

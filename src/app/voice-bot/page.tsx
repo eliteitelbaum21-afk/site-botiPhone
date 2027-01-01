@@ -385,7 +385,8 @@ export default function VoiceBotPage() {
           <p className="mt-5 text-white/65 leading-relaxed">
             מתי IVR עדיין מספיק? כשיש שתיים-שלוש מחלקות והמתקשרים יודעים בדיוק לאן הם רוצים. בוטיפון עושה גם{" "}
             <Link href="/ivr" className="text-brand-accent hover:text-white">מענה קולי IVR</Link>, ואפשר לשלב: תפריט קצר, ובוט שמטפל
-            במה שלא נכנס לתפריט.
+            במה שלא נכנס לתפריט. רוצים לקבוע בעצמכם כל משפט וכל שלב, עם זיהוי דיבור וחיבורי API?{" "}
+            <Link href="/phone-system" className="text-brand-accent hover:text-white">מערכת טלפונית חכמה</Link>.
           </p>
         </div>
       </section>

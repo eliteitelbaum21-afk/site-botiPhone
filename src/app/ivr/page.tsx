@@ -230,7 +230,7 @@ export default function IvrPage() {
       <section className="bg-brand-dark pt-8">
         <div className="container-site">
           <Link href="/phone-system" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[15px] sm:text-base">
-            <span className="text-white/80">צריכים זיהוי דיבור וחיבור לתוכנה שלכם?</span>
+            <span className="text-white/80">צריכים זיהוי דיבור בעברית וחיבורי API?</span>
             <span className="inline-flex items-center gap-1 font-bold text-brand-accent hover:text-white transition-colors">
               למערכת טלפונית חכמה <ArrowLeft className="w-4 h-4" />
             </span>
