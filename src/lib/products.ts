@@ -24,6 +24,7 @@ export const products: ProductLink[] = [
   { href: "/cloud-pbx", label: "מרכזיה בענן", short: "שלוחות, נציגים והמספר שלכם", group: "phone" },
   { href: "/virtual-number", label: "מספר וירטואלי", short: "מספר לעסק שעונה מכל מקום", group: "phone" },
   { href: "/ivr", label: "IVR ומענה קולי", short: "\"לשירות הקש 1\" וניתוב לפי שעות", group: "phone" },
+  { href: "/phone-system", label: "מערכת טלפונית חכמה", short: "מבינה דיבור ומעדכנת את התוכנה שלכם", group: "phone" },
   { href: "/call-center", label: "מוקד ונציגים", short: "תור, סטטוס חי ודירוג שיחות", group: "phone" },
   { href: "/call-recording", label: "הקלטת שיחות ותמלול", short: "כל שיחה מוקלטת, מתומללת ומסוכמת", group: "phone" },
   { href: "/call-transcription", label: "תמלול שיחות", short: "כל שיחה הופכת לטקסט וסיכום", group: "phone" },
